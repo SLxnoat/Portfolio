@@ -1,4 +1,9 @@
+import AppPresenter from './presenters/AppPresenter.js';
+
 document.addEventListener('DOMContentLoaded', () => {
+    const app = new AppPresenter();
+    app.init();
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealEls = document.querySelectorAll('.reveal');
 
