@@ -5,6 +5,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { FALLBACK_PORTFOLIO_DATA } from '../data/fallbackData';
 import { PublicPortfolioPage } from '../features/portfolio/PublicPortfolioPage';
 
+vi.mock('../components/SpaceCanvas3D', () => ({
+  SpaceCanvas3D: () => <div data-testid="space-canvas-mock" />,
+}));
+
+vi.mock('animejs', () => ({
+  animate: vi.fn(() => ({ cancel: vi.fn() })),
+  stagger: vi.fn(() => 0),
+}));
+
 vi.mock('../services/supabase', () => ({
   authService: {
     isConfigured: () => false,

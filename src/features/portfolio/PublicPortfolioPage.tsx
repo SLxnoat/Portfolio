@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SectionTelemetryRail } from '../../components/SectionTelemetryRail';
+import { SpaceCanvas3D } from '../../components/SpaceCanvas3D';
 import { TerminalAuthModal } from '../../components/TerminalAuthModal';
 import { ROUTES } from '../../config/constants';
 import { useAdminAuth } from '../../hooks/useAdminAuth';
@@ -20,13 +21,7 @@ export function PublicPortfolioPage() {
   const navigate = useNavigate();
   const [isSudoOpen, setIsSudoOpen] = useState(false);
 
-  const depthParallax = useParallax({ scrollFactor: 0.16, maxOffset: 28 });
-  const spotlightParallax = useParallax({
-    scrollFactor: 0,
-    pointerStrength: 180,
-    maxOffset: 240,
-    enablePointer: true,
-  });
+  const depthParallax = useParallax({ scrollFactor: 0.14, maxOffset: 24 });
 
   const openAdminGate = useCallback(() => {
     if (session) {
@@ -40,59 +35,26 @@ export function PublicPortfolioPage() {
 
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
-      {/* Multi-Plane 3D Z-Space Rim-Lit Backdrop */}
+      {/* Real-time Three.js 3D Starfield & Orbital Rings */}
+      <SpaceCanvas3D />
+
+      {/* Multi-Plane Cosmic Nebula Rim-Light & Telemetry Backdrop */}
       <div className="perspective-1200 pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {/* Far Plane: Coordinate Grid + Directional Cyan Rim Flare */}
-        <div className="absolute inset-0 bg-telemetry-grid opacity-45" style={depthParallax.far.style} />
+        <div className="absolute inset-0 bg-telemetry-grid opacity-30" style={depthParallax.far.style} />
         <div
-          className="absolute -right-24 -top-24 h-[560px] w-[560px] rounded-full opacity-35"
+          className="absolute -left-24 -top-24 h-[520px] w-[520px] rounded-full opacity-35"
           style={{
             ...depthParallax.far.style,
+            background: 'radial-gradient(circle, rgba(112,66,248,0.22) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-28 -right-24 h-[520px] w-[520px] rounded-full opacity-30"
+          style={{
+            ...depthParallax.mid.style,
             background: 'radial-gradient(circle, rgba(0,229,255,0.16) 0%, transparent 70%)',
           }}
         />
-
-        {/* Mid Plane: Curved Telemetry Arcs + Emerald Rim Flare */}
-        <svg
-          viewBox="0 0 1440 900"
-          className="absolute inset-0 h-full w-full opacity-20"
-          fill="none"
-          style={depthParallax.mid.style}
-        >
-          <path
-            d="M-120 760 C 320 520, 920 620, 1520 180"
-            stroke="rgba(0,229,255,0.35)"
-            strokeWidth="1"
-            strokeDasharray="6 6"
-          />
-          <path
-            d="M-80 260 C 380 120, 960 240, 1520 580"
-            stroke="rgba(16,185,129,0.28)"
-            strokeWidth="1"
-          />
-        </svg>
-        <div
-          className="absolute -bottom-28 -left-24 h-[500px] w-[500px] rounded-full opacity-30"
-          style={{
-            ...depthParallax.mid.style,
-            background: 'radial-gradient(circle, rgba(16,185,129,0.16) 0%, transparent 70%)',
-          }}
-        />
-
-        {/* Pointer Spotlight */}
-        {!spotlightParallax.isReducedMotion && (
-          <div
-            className="absolute left-1/2 top-1/2 h-[640px] w-[640px] rounded-full opacity-35"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(0,229,255,0.12) 0%, rgba(16,185,129,0.06) 42%, transparent 72%)',
-              transform: `translate3d(calc(-50% + ${spotlightParallax.x}px), calc(-50% + ${spotlightParallax.y}px), 0)`,
-              willChange: 'transform',
-            }}
-          />
-        )}
-
-        {/* Cinematic Vignette */}
         <div className="bg-cinematic-vignette absolute inset-0" />
       </div>
 

@@ -13,7 +13,7 @@ export function ContactFooter({ profile, onVersionTap }: ContactFooterProps) {
   return (
     <>
       <section id="contact" className="mx-auto max-w-6xl border-t border-white/[0.08] px-4 py-20 sm:px-6">
-        <div className="rounded-lg border border-white/[0.08] bg-surface p-8 sm:p-12">
+        <div className="rounded-lg border border-cosmic/30 bg-surface/85 p-8 backdrop-blur-md sm:p-12">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-emerald">

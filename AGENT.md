@@ -10,6 +10,7 @@
 - **Zero Legacy Asset Restoration:** Do not restore legacy images, PDFs, or hardcoded Firebase artifacts. Use clean, intentional UI placeholders (geometric/initials monogram avatar, SVG blueprint project thumbnails) that can be replaced at any time via Supabase Storage uploads in the Admin Panel.
 - **Core Stack:**
   - **Runtime & UI:** React (latest stable), TypeScript (`strict: true`), Vite
+  - **3D & Motion:** Three.js (`three` + `@types/three`) for WebGL cosmic starfield/orbital scenes; Anime.js (`animejs`) for orchestrated UI staggers and transitions
   - **Styling:** Tailwind CSS
   - **Routing:** `react-router-dom` using `HashRouter` (`/#/` public, `/#/admin` admin workspace) for GitHub Pages compatibility
   - **Backend-as-a-Service:** Supabase (PostgreSQL, Supabase Auth, Supabase Storage)
@@ -34,7 +35,7 @@ src/
 │       ├── experienceRepo.ts# Experience & Education CRUD + ordering
 │       ├── skillRepo.ts     # Skill group CRUD + ordering
 │       └── storageRepo.ts   # Validated Supabase Storage upload/delete
-├── hooks/                   # Custom hooks: useSudoTrigger, usePortfolioData, useAdminAuth, useParallax
+├── hooks/                   # Custom hooks: useSudoTrigger, usePortfolioData, useAdminAuth, useParallax, useTilt3D, useAnimeSequence
 ├── utils/                   # Pure utilities: sanitizeHtml, validateUrl, normalizeError
 ├── data/
 │   └── fallbackData.ts      # Graceful offline/paused-DB snapshot with placeholder media
@@ -116,7 +117,14 @@ All repositories (live Supabase and `fallbackData.ts`) must satisfy identical Ty
   - Enforce fixed `aspect-ratio` containers (`1:1` / `4:5` for avatar, `16:9` for project thumbnails) so placeholders and loaded images never cause Cumulative Layout Shift (CLS).
   - Apply `loading="lazy"` on below-the-fold images.
   - Validate file MIME type (`image/jpeg`, `image/png`, `image/webp`, `application/pdf`) and max file size (e.g., `<= 2 MB` for images, `<= 5 MB` for PDFs) before uploading to Supabase Storage.
-- **Parallax Performance & Layout Stability (60fps / Zero Jank):**
+- **Three.js / WebGL Resource Disposal & Fallback Safety (`SpaceCanvas3D.tsx`):**
+  - Always wrap WebGL context creation (`THREE.WebGLRenderer`) in a `try/catch` and feature check so environments without WebGL (e.g., headless CI, jsdom, restricted GPUs) render a static cosmic CSS fallback without throwing.
+  - On unmount, explicitly cancel `requestAnimationFrame`, remove `resize` / `pointermove` / `scroll` listeners, and call `.dispose()` on every `BufferGeometry`, `Material`, and `WebGLRenderer`.
+  - When `prefers-reduced-motion: reduce` is enabled, render a single static frame (or skip the continuous animation loop) and zero out scroll/pointer parallax offsets.
+- **Anime.js Choreography & Cleanup (`useAnimeSequence.ts`):**
+  - Centralize `animejs` staggers and entrance timelines inside `src/hooks/useAnimeSequence.ts`; never scatter ad-hoc `anime.remove()` calls across unrelated business logic.
+  - Respect `prefers-reduced-motion: reduce` by immediately settling targets at `opacity: 1` and `translateY: 0` without running motion timelines.
+  - Clean up active animation instances (`anime.remove(...)`) on component unmount.
   - Centralize scroll and pointer-reactive parallax calculations in a dedicated `src/hooks/useParallax.ts` hook—never duplicate scroll or `mousemove` listeners inside individual UI components.
   - Pass only narrow numeric offset values or `transform` style outputs to UI components (ISP/DIP).
   - Drive parallax **exclusively** with GPU-composited transforms (`transform: translate3d(x, y, 0)`) and `{ passive: true }` scroll/pointer listeners throttled via `requestAnimationFrame`.

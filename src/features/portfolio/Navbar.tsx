@@ -16,16 +16,16 @@ export function Navbar({ profile }: NavbarProps) {
   const safeResumeUrl = validateUrl(profile.resume_url);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-canvas/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-canvas/75 shadow-[0_4px_24px_rgba(42,14,97,0.35)] backdrop-blur-md">
       <nav
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6"
         aria-label="Primary Navigation"
       >
         <a
           href="#top"
-          className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-ink transition-colors hover:text-emerald"
+          className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-ink transition-colors hover:text-cyan-rim"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded border border-emerald/40 bg-surface font-mono text-xs text-emerald">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded border border-cosmic/60 bg-surface font-mono text-xs text-cyan-rim shadow-[0_0_12px_rgba(112,66,248,0.4)]">
             {profile.monogram || 'CMB'}
           </span>
           <span className="hidden sm:inline">{profile.full_name}</span>
@@ -46,17 +46,17 @@ export function Navbar({ profile }: NavbarProps) {
               href={safeResumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded border border-emerald/35 bg-emerald/10 px-2.5 py-0.5 font-mono text-xs text-emerald transition-colors hover:bg-emerald/20"
+              className="rounded border border-cyan-rim/40 bg-cyan-rim/10 px-2.5 py-0.5 font-mono text-xs text-cyan-rim transition-colors hover:bg-cyan-rim/20"
             >
               CV
             </a>
           )}
         </div>
 
-        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-surface px-3 py-1">
+        <div className="flex items-center gap-2 rounded-full border border-cosmic/40 bg-surface/90 px-3 py-1">
           <span
             className={`h-2 w-2 rounded-full ${
-              profile.is_available ? 'bg-emerald' : 'bg-ink-muted'
+              profile.is_available ? 'bg-emerald shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-ink-muted'
             }`}
             aria-hidden="true"
           />

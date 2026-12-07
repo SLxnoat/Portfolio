@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, FolderGit2, X } from 'lucide-react';
 import { ProjectThumbnail } from '../../components/PlaceholderVisuals';
 import { PROJECT_CATEGORIES, type ProjectCategoryFilter } from '../../config/constants';
+import { useAnimeSequence } from '../../hooks/useAnimeSequence';
 import { useParallax } from '../../hooks/useParallax';
 import { useTilt3D } from '../../hooks/useTilt3D';
 import type { Project } from '../../types/portfolio';
@@ -24,10 +25,11 @@ function TiltProjectCard({ project, isHeroBento, onSelect }: TiltProjectCardProp
 
   return (
     <article
+      data-anime="project"
       style={cardTilt.style}
       {...cardTilt.handlers}
-      className={`group relative flex flex-col overflow-hidden rounded-lg border bg-surface transition-colors duration-300 hover:border-emerald/50 hover:bg-surface-hover hover:shadow-[0_12px_32px_rgba(16,185,129,0.09)] ${
-        isHeroBento ? 'border-emerald/25 lg:col-span-2' : 'border-white/[0.08]'
+      className={`group relative flex flex-col overflow-hidden rounded-lg border bg-surface/85 backdrop-blur-md transition-colors duration-300 hover:border-cyan-rim/50 hover:bg-surface-hover hover:shadow-[0_12px_32px_rgba(112,66,248,0.16)] ${
+        isHeroBento ? 'border-cosmic/45 lg:col-span-2' : 'border-white/[0.08]'
       }`}
     >
       {/* Subtle Specular Glare Overlay */}
@@ -138,9 +140,16 @@ function TiltProjectCard({ project, isHeroBento, onSelect }: TiltProjectCardProp
 }
 
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryFilter>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const gridParallax = useParallax({ scrollFactor: 0.04, maxOffset: 8 });
+
+  useAnimeSequence(
+    sectionRef,
+    { selector: '[data-anime="project"]', staggerMs: 65, duration: 520 },
+    [activeCategory, projects.length],
+  );
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -159,7 +168,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   }, [activeCategory, projects]);
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl border-t border-white/[0.08] px-4 py-20 sm:px-6">
+    <section ref={sectionRef} id="projects" className="mx-auto max-w-6xl border-t border-white/[0.08] px-4 py-20 sm:px-6">
       <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-emerald">

@@ -1,6 +1,6 @@
 # DESIGN.md — Visual System, Layout & Interactive UX Specification
 
-> **Aesthetic Direction:** *"Modern Cinematic Dark Studio + Multi-Layer Depth Parallax"* — engineered for an AI/ML, Agentic AI, Computer Vision, and Data Science engineer. Deep obsidian studio lighting (`#05070A` / `#09090B`), directional cyan and emerald rim-lighting, floating capsule navigation, and crisp `Space Grotesk` + `JetBrains Mono` hierarchy.
+> **Aesthetic Direction:** *"Deep-Space Mission Control + Cosmic 3D Telemetry"* — inspired by cosmic space portfolios, pairing an obsidian deep-space canvas (`#030014` / `#05070A`) with a real-time Three.js WebGL starfield & orbital wireframe rings, Anime.js choreographed entrances, and directional cyan (`#00E5FF`) & cosmic violet/emerald accents (`#7042F8` / `#10B981`).
 
 ---
 
@@ -80,6 +80,8 @@ Strictly avoid generic multi-color neon-purple gradients, cluttered particle noi
 
 ## 5. Multi-Layer Parallax & Accessibility Discipline
 
-- **3D Z-Space Backdrop:** Deep `#05070A` canvas with `far` (`0.5x`) coordinate grid + emerald rim flare, `mid` (`1.0x`) curved telemetry arcs + cyan rim flare, pointer spotlight, and subtle vignette—driven exclusively by GPU-composited `translate3d`, `rotateX`, `rotateY`, and `scale3d` transforms.
+- **Three.js 3D Space Scene (`SpaceCanvas3D.tsx`):** Fixed full-viewport WebGL canvas rendering a multi-depth starfield particle cloud, subtle orbital wireframe/node rings, and deep-space rim lighting with smooth scroll + pointer parallax. Gracefully falls back when WebGL is unavailable and pauses/anchors under `prefers-reduced-motion: reduce`.
+- **Anime.js Motion Choreography (`useAnimeSequence.ts`):** Orchestrated hero staggered entrances, project card grid staggers, and capability cluster reveals—all automatically bypassed when `prefers-reduced-motion: reduce` is active.
+- **3D Z-Space Backdrop:** Deep `#030014` / `#05070A` canvas with `far` (`0.5x`) coordinate grid + cyan rim flare, `mid` (`1.0x`) curved orbital arcs + emerald/cosmic rim flare, pointer spotlight, and subtle vignette—driven exclusively by GPU-composited `translate3d`, `rotateX`, `rotateY`, and `scale3d` transforms.
 - **Strict Reduced-Motion Compliance:** Under `prefers-reduced-motion: reduce`, all scroll/pointer parallax, 3D tilt angles, Z-plane offsets, and CSS animations are disabled (`translate3d(0, 0, 0)`).
 - **Accessibility:** Proper `<label for>` / `id` associations, `aria-label` on icon-only controls, `role="dialog"` + `aria-modal="true"` on modals, `rel="noopener noreferrer"` on external links, and WCAG AA contrast.

@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { Briefcase, GraduationCap } from 'lucide-react';
+import { useAnimeSequence } from '../../hooks/useAnimeSequence';
 import { useParallax } from '../../hooks/useParallax';
 import type { Experience } from '../../types/portfolio';
 
@@ -7,12 +9,16 @@ interface ExperienceSectionProps {
 }
 
 export function ExperienceSection({ experience }: ExperienceSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const timelineParallax = useParallax({ scrollFactor: 0.04, maxOffset: 8 });
+  useAnimeSequence(sectionRef, { selector: '[data-anime="exp"]', staggerMs: 80, duration: 540 }, [
+    experience.length,
+  ]);
   const workItems = experience.filter((e) => e.entry_type === 'work');
   const eduItems = experience.filter((e) => e.entry_type === 'education');
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl border-t border-white/[0.08] px-4 py-20 sm:px-6">
+    <section ref={sectionRef} id="experience" className="mx-auto max-w-6xl border-t border-white/[0.08] px-4 py-20 sm:px-6">
       <div className="mb-12">
         <p className="font-mono text-xs uppercase tracking-widest text-emerald">
           // TIMELINE
@@ -36,7 +42,8 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
             {workItems.map((item) => (
               <div
                 key={item.id}
-                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald/45 hover:bg-surface-hover hover:shadow-[0_10px_28px_rgba(16,185,129,0.08)]"
+                data-anime="exp"
+                className="relative rounded-lg border border-white/[0.08] bg-surface/85 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-rim/45 hover:bg-surface-hover hover:shadow-[0_10px_28px_rgba(112,66,248,0.12)]"
               >
                 <span
                   className={`absolute -left-[30px] top-6 h-3 w-3 rounded-full border-2 border-canvas ${
@@ -86,7 +93,8 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
             {eduItems.map((item) => (
               <div
                 key={item.id}
-                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/45 hover:bg-surface-hover hover:shadow-[0_10px_28px_rgba(56,189,248,0.08)]"
+                data-anime="exp"
+                className="relative rounded-lg border border-white/[0.08] bg-surface/85 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-rim/45 hover:bg-surface-hover hover:shadow-[0_10px_28px_rgba(0,229,255,0.1)]"
               >
                 <span
                   className="absolute -left-[30px] top-6 h-3 w-3 rounded-full border-2 border-canvas bg-cyan shadow-[0_0_10px_rgba(56,189,248,0.7)]"
