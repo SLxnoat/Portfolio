@@ -1,19 +1,25 @@
 import type { PortfolioSnapshot } from '../types/portfolio';
 
 /**
- * Graceful offline / unconfigured fallback dataset.
+ * Graceful offline / unconfigured fallback dataset derived from public GitHub repositories.
  * Media fields default to null so intentional UI placeholders render cleanly
  * until replaced via Supabase Storage in the Admin Panel.
  */
 export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
   source: 'fallback',
   profile: {
-    id: 'main',
+    id: '00000000-0000-4000-8000-000000000001',
     full_name: 'Charuka Mayura Bandara',
     monogram: 'CMB',
-    headline: 'AI / ML & Systems Engineer',
-    specialization_tags: ['AI / ML', 'Agentic AI', 'Computer Vision', 'Data Science'],
-    bio: 'IT undergraduate & engineering intern architecting autonomous AI agents, predictive ML pipelines, and multi-tenant full-stack systems.',
+    headline: 'AI / ML, Agentic AI & Systems Engineer',
+    specialization_tags: [
+      'AI / ML',
+      'Agentic AI',
+      'Generative AI',
+      'Computer Vision',
+      'Data Science',
+    ],
+    bio: 'IT undergraduate & engineering intern specializing in AI/ML, Agentic AI, Computer Vision, and full-stack systems. Maintaining 30+ public GitHub repositories across LangGraph multi-agent pipelines, XGBoost predictive modeling, and production TypeScript platforms.',
     availability_text: 'Open to Associate / Junior / Intern Roles (Onsite · Hybrid · Remote)',
     is_available: true,
     location: 'Gampaha / Colombo, Sri Lanka',
@@ -49,7 +55,7 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       summary:
         'Autonomous documentation engine eliminating manual technical writing with a live Playwright CDP browser recording workspace and multi-agent LangGraph pipeline.',
       case_study_md:
-        '<p>DocuAgent AI v2 observes live browser interactions via Playwright CDP telemetry and synthesizes structured technical manuals using a multi-agent LangGraph workflow.</p><ul><li>Live embedded browser stream + Markdown preview</li><li>Human-in-the-loop chat refinement</li><li>One-click PDF export</li></ul>',
+        '<p>DocuAgent AI v2 observes live browser interactions via Playwright CDP telemetry and synthesizes structured technical manuals using a multi-agent LangGraph workflow and Ollama LLMs.</p><ul><li>Live embedded browser stream + Markdown preview</li><li>Human-in-the-loop chat refinement</li><li>One-click PDF export</li></ul>',
       tech_stack: ['Python', 'LangGraph', 'Playwright CDP', 'React', 'Ollama'],
       metrics_highlight: 'Multi-agent LangGraph + live CDP telemetry + PDF export',
       thumbnail_url: null,
@@ -67,7 +73,7 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       summary:
         'Cross-platform personal AI workstation with a PyQt6 holographic HUD, bidirectional Gemini Live voice streaming, local ChromaDB vector memory, and OS orchestration.',
       case_study_md:
-        '<p>Extended from open-source foundations into a modular autonomous workstation with direct OS-level orchestration and vector memory.</p><ul><li>110+ commits & 69 autonomous plugins</li><li>23 OS orchestration modules</li><li>51+ automated tests</li></ul>',
+        '<p>Extended from open-source foundations into a modular autonomous workstation with direct OS-level orchestration and vector memory.</p><ul><li>110+ commits &amp; 69 autonomous plugins</li><li>23 OS orchestration modules</li><li>51+ automated tests</li></ul>',
       tech_stack: ['Python', 'PyQt6', 'Gemini Live API', 'ChromaDB', 'Playwright'],
       metrics_highlight: '69 autonomous plugins · 23 OS modules · 51+ tests',
       thumbnail_url: null,
@@ -91,7 +97,7 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       thumbnail_url: null,
       repo_url: 'https://github.com/SLxnoat/digit_identifier',
       live_url: null,
-      is_featured: false,
+      is_featured: true,
       is_published: true,
       display_order: 2,
     },
@@ -121,7 +127,7 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       summary:
         'Macro-aware vehicle price prediction engine for the Sri Lankan used-car market incorporating USD/LKR exchange rates and inflation regimes.',
       case_study_md:
-        '<p>Combines vehicle specifications with macroeconomic regime clustering across volatile 2019–2026 market cycles.</p><ul><li>0.9422 R² score & Rs. 349,447 MAE</li><li>Trained on ~4,000 market records</li></ul>',
+        '<p>Combines vehicle specifications with macroeconomic regime clustering across volatile 2019–2026 market cycles.</p><ul><li>0.9422 R² score &amp; Rs. 349,447 MAE</li><li>Trained on ~4,000 market records</li></ul>',
       tech_stack: ['Python', 'XGBoost', 'Scikit-learn', 'Pandas', 'Streamlit'],
       metrics_highlight: '0.9422 R² · Rs. 349,447 MAE (~4,000 records)',
       thumbnail_url: null,
@@ -130,6 +136,96 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       is_featured: true,
       is_published: true,
       display_order: 4,
+    },
+    {
+      id: 'proj-autodata',
+      title: 'AutoData Agent Pro',
+      slug: 'autodata-agent-pro',
+      category: 'Agentic AI',
+      summary:
+        'Agentic data engineering pipeline with dedicated Profiler and Cleaner AI agents that inspect, summarize, and clean uploaded CSV/Excel datasets.',
+      case_study_md:
+        '<p>Multi-agent Streamlit pipeline automating exploratory data profiling and action-logged data cleaning using Google Gemini.</p>',
+      tech_stack: ['Python', 'Streamlit', 'Google Gemini API', 'Pandas', 'NumPy'],
+      metrics_highlight: 'Automated Profiler + Cleaner agentic pipeline',
+      thumbnail_url: null,
+      repo_url: 'https://github.com/SLxnoat/AutoData_Agent_Pro',
+      live_url: null,
+      is_featured: false,
+      is_published: true,
+      display_order: 5,
+    },
+    {
+      id: 'proj-invoice-parser',
+      title: 'Invoice Parser Pro',
+      slug: 'invoice-parser-pro',
+      category: 'Computer Vision',
+      summary:
+        'Multimodal invoice extraction web app using LangChain and Google Gemini Vision to parse document images into SQLAlchemy and Excel records.',
+      case_study_md:
+        '<p>Automates structured line-item extraction from invoice scans using LangChain + Gemini Vision with Flask-SQLAlchemy persistence.</p>',
+      tech_stack: ['Python', 'Flask', 'LangChain', 'Gemini Vision', 'SQLAlchemy'],
+      metrics_highlight: 'Multimodal OCR + structured Excel export',
+      thumbnail_url: null,
+      repo_url: 'https://github.com/SLxnoat/invoice-parser-pro',
+      live_url: null,
+      is_featured: false,
+      is_published: true,
+      display_order: 6,
+    },
+    {
+      id: 'proj-laptop-price',
+      title: 'Laptop Price Predictor',
+      slug: 'laptop-price-predictor',
+      category: 'ML & Data Science',
+      summary:
+        'End-to-end Random Forest regression app predicting laptop market prices from hardware specs with automated PPI and CPU/GPU feature engineering.',
+      case_study_md:
+        '<p>Achieves 0.887 R² score with automated hardware spec parsing and live deployment on Streamlit Cloud.</p>',
+      tech_stack: ['Python', 'Scikit-learn', 'Pandas', 'Streamlit'],
+      metrics_highlight: '0.887 R² score · Live on Streamlit Cloud',
+      thumbnail_url: null,
+      repo_url: 'https://github.com/SLxnoat/laptop_price_predictor',
+      live_url: 'https://laptop-price-predictor-xnoat.streamlit.app/',
+      is_featured: false,
+      is_published: true,
+      display_order: 7,
+    },
+    {
+      id: 'proj-aria',
+      title: 'ARIA v2 — Adaptive Role Intelligence',
+      slug: 'aria-v2',
+      category: 'Agentic AI',
+      summary:
+        'Offline AI learning coach powered by Ollama (LLaMA 3.2) generating personalized roadmaps, project ideas, and weekly task plans.',
+      case_study_md:
+        '<p>5-tab Streamlit UI with persistent JSON learner profiles and fully local LLM inference via Ollama.</p>',
+      tech_stack: ['Python', 'Streamlit', 'Ollama', 'LLaMA 3.2'],
+      metrics_highlight: 'Fully offline local LLM coaching pipeline',
+      thumbnail_url: null,
+      repo_url: 'https://github.com/SLxnoat/Project--ARIA',
+      live_url: null,
+      is_featured: false,
+      is_published: true,
+      display_order: 8,
+    },
+    {
+      id: 'proj-fake-news',
+      title: 'Fake News Detection (Hybrid NLP)',
+      slug: 'fake-news-detection',
+      category: 'ML & Data Science',
+      summary:
+        'Misinformation classification pipeline combining traditional TF-IDF lexical features with BERT contextual embeddings and metadata analysis.',
+      case_study_md:
+        '<p>Hybrid NLP architecture evaluating TF-IDF + BERT embeddings for robust misinformation detection.</p>',
+      tech_stack: ['Python', 'BERT', 'TF-IDF', 'Scikit-learn', 'NLP'],
+      metrics_highlight: 'Hybrid TF-IDF + BERT NLP pipeline',
+      thumbnail_url: null,
+      repo_url: 'https://github.com/SLxnoat/fake-news-detection',
+      live_url: null,
+      is_featured: false,
+      is_published: true,
+      display_order: 9,
     },
     {
       id: 'proj-nxt-camp',
@@ -147,7 +243,25 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       live_url: null,
       is_featured: false,
       is_published: true,
-      display_order: 5,
+      display_order: 10,
+    },
+    {
+      id: 'proj-edumart',
+      title: 'EduMart — Learning Marketplace',
+      slug: 'edumart',
+      category: 'Systems',
+      summary:
+        'Containerized e-commerce marketplace for past papers, e-books, and lecture packs with multi-role RBAC, JWT revocation, and 24/7 AI support.',
+      case_study_md:
+        '<p>Dockerized React + Express + MySQL 8 platform with 30 passing automated tests and an integrated AI customer support chatbot.</p>',
+      tech_stack: ['React 18', 'Node.js', 'Express', 'MySQL 8', 'Docker'],
+      metrics_highlight: '30 passing tests · Dockerized RBAC stack',
+      thumbnail_url: null,
+      repo_url: 'https://github.com/SLxnoat/EduMart',
+      live_url: null,
+      is_featured: false,
+      is_published: true,
+      display_order: 11,
     },
   ],
   experience: [
@@ -182,6 +296,21 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       display_order: 1,
     },
     {
+      id: 'exp-artxpert',
+      role: 'Founder & Lead Developer',
+      organization: 'ArtXpert-Code & ArtXpert',
+      location: 'Sri Lanka',
+      start_date: '2022',
+      end_date: null,
+      is_current: true,
+      summary:
+        'Building open-source AI/ML & full-stack tools under ArtXpert-Code (2024–Present), alongside brand & UI design under ArtXpert (2022–Present).',
+      highlights: ['Open-Source AI/ML', 'Full-Stack Engineering', 'Brand & UI Design'],
+      entry_type: 'work',
+      is_published: true,
+      display_order: 2,
+    },
+    {
       id: 'exp-horizon',
       role: 'BSc (Hons) Information Technology',
       organization: 'Horizon Campus',
@@ -193,7 +322,7 @@ export const FALLBACK_PORTFOLIO_DATA: PortfolioSnapshot = {
       highlights: ['AI/ML', 'Data Science', 'Software Engineering'],
       entry_type: 'education',
       is_published: true,
-      display_order: 2,
+      display_order: 3,
     },
   ],
   skills: [
