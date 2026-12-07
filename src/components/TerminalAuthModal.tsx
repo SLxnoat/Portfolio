@@ -15,7 +15,7 @@ export function TerminalAuthModal({
   onClose,
   onAuthenticate,
   onSuccess,
-  defaultEmail = import.meta.env.VITE_ADMIN_EMAIL || '',
+  defaultEmail = (import.meta.env.VITE_ADMIN_EMAIL ?? '').trim().replace(/^['"]|['"]$/g, '').trim(),
 }: TerminalAuthModalProps) {
   const [email, setEmail] = useState(defaultEmail);
   const [password, setPassword] = useState('');
