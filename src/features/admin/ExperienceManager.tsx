@@ -240,7 +240,7 @@ export function ExperienceManager({
               <button
                 type="button"
                 onClick={() => void onSave({ ...item, is_published: !item.is_published })}
-                className="rounded border border-white/10 px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:border-emerald"
+                className="rounded border border-white/10 px-2.5 py-1 font-mono text-[11px] text-ink-secondary hover:border-emerald hover:text-ink"
               >
                 {item.is_published ? 'Unpublish' : 'Publish'}
               </button>
@@ -272,7 +272,11 @@ export function ExperienceManager({
               </button>
               <button
                 type="button"
-                onClick={() => void onDelete(item.id)}
+                onClick={() => {
+                  if (window.confirm(`Delete "${item.role}"?`)) {
+                    void onDelete(item.id);
+                  }
+                }}
                 className="rounded border border-white/10 p-1.5 text-red-400 hover:border-red-400"
                 aria-label={`Delete ${item.role}`}
               >

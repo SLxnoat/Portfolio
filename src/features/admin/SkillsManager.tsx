@@ -197,7 +197,11 @@ export function SkillsManager({
               </button>
               <button
                 type="button"
-                onClick={() => void onDelete(skill.id)}
+                onClick={() => {
+                  if (window.confirm(`Delete "${skill.group_name}"?`)) {
+                    void onDelete(skill.id);
+                  }
+                }}
                 className="rounded border border-white/10 p-1.5 text-red-400 hover:border-red-400"
                 aria-label={`Delete ${skill.group_name}`}
               >
