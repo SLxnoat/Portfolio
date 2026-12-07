@@ -40,25 +40,42 @@ export function PublicPortfolioPage() {
 
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
-      {/* Multi-Plane 3D Z-Space Perspective Backdrop */}
+      {/* Multi-Plane 3D Z-Space Rim-Lit Backdrop */}
       <div className="perspective-1200 pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {/* Far Plane: Deep Coordinate Grid + Emerald Volumetric Rim Flare */}
-        <div className="absolute inset-0 bg-telemetry-grid opacity-50" style={depthParallax.far.style} />
+        {/* Far Plane: Coordinate Grid + Directional Cyan Rim Flare */}
+        <div className="absolute inset-0 bg-telemetry-grid opacity-45" style={depthParallax.far.style} />
         <div
-          className="absolute -left-24 -top-24 h-[520px] w-[520px] rounded-full opacity-35"
+          className="absolute -right-24 -top-24 h-[560px] w-[560px] rounded-full opacity-35"
           style={{
             ...depthParallax.far.style,
-            background: 'radial-gradient(circle, rgba(16,185,129,0.16) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(0,229,255,0.16) 0%, transparent 70%)',
           }}
         />
 
-        {/* Mid Plane: Telemetry Dots + Cyan Volumetric Rim Flare */}
-        <div className="absolute inset-0 bg-telemetry-dots opacity-35" style={depthParallax.mid.style} />
+        {/* Mid Plane: Curved Telemetry Arcs + Emerald Rim Flare */}
+        <svg
+          viewBox="0 0 1440 900"
+          className="absolute inset-0 h-full w-full opacity-20"
+          fill="none"
+          style={depthParallax.mid.style}
+        >
+          <path
+            d="M-120 760 C 320 520, 920 620, 1520 180"
+            stroke="rgba(0,229,255,0.35)"
+            strokeWidth="1"
+            strokeDasharray="6 6"
+          />
+          <path
+            d="M-80 260 C 380 120, 960 240, 1520 580"
+            stroke="rgba(16,185,129,0.28)"
+            strokeWidth="1"
+          />
+        </svg>
         <div
-          className="absolute -bottom-28 -right-20 h-[480px] w-[480px] rounded-full opacity-30"
+          className="absolute -bottom-28 -left-24 h-[500px] w-[500px] rounded-full opacity-30"
           style={{
             ...depthParallax.mid.style,
-            background: 'radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(16,185,129,0.16) 0%, transparent 70%)',
           }}
         />
 
@@ -68,7 +85,7 @@ export function PublicPortfolioPage() {
             className="absolute left-1/2 top-1/2 h-[640px] w-[640px] rounded-full opacity-35"
             style={{
               background:
-                'radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(56,189,248,0.06) 40%, transparent 72%)',
+                'radial-gradient(circle, rgba(0,229,255,0.12) 0%, rgba(16,185,129,0.06) 42%, transparent 72%)',
               transform: `translate3d(calc(-50% + ${spotlightParallax.x}px), calc(-50% + ${spotlightParallax.y}px), 0)`,
               willChange: 'transform',
             }}
@@ -85,7 +102,11 @@ export function PublicPortfolioPage() {
         <Navbar profile={data.profile} />
 
         <main>
-          <HeroSection profile={data.profile} />
+          <HeroSection
+            profile={data.profile}
+            projectCount={data.projects.length}
+            skillGroupCount={data.skills.length}
+          />
           <ProjectsSection projects={data.projects} />
           <ExperienceSection experience={data.experience} />
           <CapabilitiesSection skills={data.skills} />

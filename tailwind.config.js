@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#09090B',
+        canvas: '#05070A',
+        'canvas-alt': '#09090B',
         surface: '#111114',
         'surface-hover': '#18181B',
         ink: '#F4F4F5',
@@ -15,6 +16,7 @@ export default {
         },
         cyan: {
           DEFAULT: '#38BDF8',
+          rim: '#00E5FF',
         },
       },
       fontFamily: {
