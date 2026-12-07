@@ -1,10 +1,8 @@
-name: Deploy Static Portfolio to GitHub Pages
+name: CI & Deploy to GitHub Pages
 
 on:
   push:
     branches: ["main"]
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,56 +15,52 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  quality-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Refresh GitHub Repositories Feed
-        run: |
-          mkdir -p data
-          curl -fsSL -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/users/SLxnoat/repos?sort=pushed&per_page=100" \
-            | python3 -c '
-          import json, sys, datetime
-          repos = json.load(sys.stdin)
-          cleaned = [
-              {
-                  "name": r.get("name"),
-                  "html_url": r.get("html_url"),
-                  "homepage": r.get("homepage") or "",
-                  "description": r.get("description") or "",
-                  "language": r.get("language") or "",
-                  "stars": r.get("stargazers_count", 0),
-                  "fork": bool(r.get("fork", False)),
-                  "pushed_at": (r.get("pushed_at") or "")[:10],
-              }
-              for r in repos
-              if isinstance(r, dict) and not r.get("private", False)
-          ]
-          payload = {
-              "generated_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "username": "SLxnoat",
-              "total_public_repos": len(cleaned),
-              "repos": cleaned,
-          }
-          with open("data/repos.json", "w") as f:
-              json.dump(payload, f, indent=2)
-          print(f"Wrote {len(cleaned)} repos to data/repos.json")
-          '
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & Component Tests
+        run: npm run test
+
+      - name: Build Production Bundle
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_ADMIN_EMAIL: ${{ secrets.VITE_ADMIN_EMAIL }}
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "dist"
 
+  deploy:
+    needs: quality-and-build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
