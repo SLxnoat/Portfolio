@@ -12,7 +12,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
   const copyParallax = useParallax({ scrollFactor: 0.08, maxOffset: 10 });
   const frameParallax = useParallax({
     scrollFactor: 0.14,
-    pointerStrength: 6,
+    pointerStrength: 7,
     maxOffset: 16,
     enablePointer: true,
   });
@@ -20,35 +20,65 @@ export function HeroSection({ profile }: HeroSectionProps) {
   const safeResumeUrl = validateUrl(profile.resume_url);
 
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 md:pt-24">
+    <section id="top" className="relative mx-auto max-w-6xl px-4 pb-24 pt-16 sm:px-6 md:pt-24">
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7" style={copyParallax.style}>
-          <div className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-surface px-3.5 py-1.5 font-mono text-xs text-ink-secondary">
-            <span className="text-emerald">●</span>
+          <div
+            className="animate-editorial-in mb-5 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-surface/90 px-3.5 py-1.5 font-mono text-xs text-ink-secondary backdrop-blur-sm"
+            style={{ animationDelay: '0ms' }}
+          >
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              {profile.is_available && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
+              )}
+              <span
+                className={`relative inline-flex h-2 w-2 rounded-full ${
+                  profile.is_available ? 'bg-emerald' : 'bg-ink-muted'
+                }`}
+              />
+            </span>
             <span>{profile.availability_text}</span>
           </div>
 
-          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-cyan">
+          <p
+            className="animate-editorial-in mb-3 font-mono text-xs uppercase tracking-widest text-cyan"
+            style={{ animationDelay: '70ms' }}
+          >
             {profile.specialization_tags.join(' · ')}
           </p>
 
-          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
+          <h1
+            className="animate-editorial-in font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl"
+            style={{ animationDelay: '130ms' }}
+          >
             {profile.full_name}
           </h1>
-          <p className="mt-2 font-display text-xl font-medium text-emerald sm:text-2xl">
+          <p
+            className="animate-editorial-in mt-2 font-display text-xl font-medium tracking-[-0.02em] text-emerald sm:text-2xl"
+            style={{ animationDelay: '180ms' }}
+          >
             {profile.headline}
           </p>
 
-          <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+          <p
+            className="animate-editorial-in mt-6 max-w-[62ch] text-base leading-relaxed text-ink-secondary sm:text-lg"
+            style={{ animationDelay: '230ms' }}
+          >
             {profile.bio}
           </p>
 
-          <div className="mt-4 flex items-center gap-2 font-mono text-xs text-ink-muted">
+          <div
+            className="animate-editorial-in mt-4 flex items-center gap-2 font-mono text-xs text-ink-muted"
+            style={{ animationDelay: '270ms' }}
+          >
             <MapPin className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
             <span>{profile.location}</span>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            className="animate-editorial-in mt-8 flex flex-wrap items-center gap-3"
+            style={{ animationDelay: '320ms' }}
+          >
             <a
               href="#projects"
               className="inline-flex items-center gap-2 rounded-md bg-emerald px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-emerald/90"
@@ -71,11 +101,15 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-5" style={frameParallax.style}>
+        <div
+          className="animate-editorial-in lg:col-span-5"
+          style={{ ...frameParallax.style, animationDelay: '180ms' }}
+        >
           <AvatarFrame
             avatarUrl={profile.avatar_url}
             fullName={profile.full_name}
             monogram={profile.monogram}
+            locationLabel={profile.location}
           />
         </div>
       </div>

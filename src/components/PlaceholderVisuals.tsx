@@ -5,26 +5,46 @@ interface AvatarFrameProps {
   avatarUrl: string | null;
   fullName: string;
   monogram: string;
+  locationLabel?: string;
 }
 
-export function AvatarFrame({ avatarUrl, fullName, monogram }: AvatarFrameProps) {
+export function AvatarFrame({
+  avatarUrl,
+  fullName,
+  monogram,
+  locationLabel = 'SYS // NODE_01',
+}: AvatarFrameProps) {
   const [imgError, setImgError] = useState(false);
   const safeSrc = validateUrl(avatarUrl);
   const showImage = Boolean(safeSrc && !imgError);
 
   return (
-    <div className="relative aspect-[4/5] w-full max-w-[360px] mx-auto rounded-xl border border-white/10 bg-surface overflow-hidden">
-      {/* Corner reticle ticks */}
-      <span className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l border-t border-emerald/60" aria-hidden="true" />
-      <span className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r border-t border-emerald/60" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-emerald/60" aria-hidden="true" />
-      <span className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-emerald/60" aria-hidden="true" />
+    <div className="group relative mx-auto aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-xl border border-white/10 bg-surface transition-colors hover:border-emerald/40">
+      {/* Corner crosshairs (+) */}
+      <span className="pointer-events-none absolute left-2.5 top-2 z-20 font-mono text-xs text-emerald/75" aria-hidden="true">
+        +
+      </span>
+      <span className="pointer-events-none absolute right-2.5 top-2 z-20 font-mono text-xs text-emerald/75" aria-hidden="true">
+        +
+      </span>
+      <span className="pointer-events-none absolute bottom-2 left-2.5 z-20 font-mono text-xs text-emerald/75" aria-hidden="true">
+        +
+      </span>
+      <span className="pointer-events-none absolute bottom-2 right-2.5 z-20 font-mono text-xs text-emerald/75" aria-hidden="true">
+        +
+      </span>
+
+      {/* Top coordinate metadata */}
+      <div className="pointer-events-none absolute inset-x-6 top-2.5 z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-ink-muted">
+        <span>{locationLabel}</span>
+        <span className="text-emerald">4:5</span>
+      </div>
 
       {showImage && safeSrc ? (
         <img
           src={safeSrc}
           alt={`${fullName} portrait`}
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
           loading="eager"
           onError={() => setImgError(true)}
         />
@@ -36,7 +56,7 @@ export function AvatarFrame({ avatarUrl, fullName, monogram }: AvatarFrameProps)
         >
           <svg
             viewBox="0 0 120 120"
-            className="mb-5 h-28 w-28 text-emerald/80"
+            className="mb-5 h-32 w-32 text-emerald/85 transition-transform duration-500 group-hover:scale-105"
             fill="none"
             aria-hidden="true"
           >
@@ -64,7 +84,7 @@ export function AvatarFrame({ avatarUrl, fullName, monogram }: AvatarFrameProps)
               {monogram || 'CMB'}
             </text>
           </svg>
-          <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
             // AVATAR_SLOT_READY
           </span>
         </div>
@@ -90,26 +110,26 @@ export function ProjectThumbnail({ thumbnailUrl, title, category }: ProjectThumb
         <img
           src={safeSrc}
           alt={`${title} preview`}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           loading="lazy"
           onError={() => setImgError(true)}
         />
       ) : (
         <div
-          className="relative flex h-full w-full flex-col items-center justify-center bg-telemetry-grid px-4 text-center"
+          className="relative flex h-full w-full flex-col items-center justify-center bg-telemetry-grid px-4 text-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           aria-hidden="true"
         >
           <svg
             viewBox="0 0 320 180"
-            className="absolute inset-0 h-full w-full opacity-35"
+            className="absolute inset-0 h-full w-full opacity-40"
             fill="none"
           >
             <line x1="0" y1="90" x2="320" y2="90" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
             <line x1="160" y1="0" x2="160" y2="180" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
-            <circle cx="160" cy="90" r="42" stroke="rgba(16,185,129,0.45)" strokeWidth="1" />
-            <circle cx="160" cy="90" r="68" stroke="rgba(56,189,248,0.25)" strokeWidth="1" />
+            <circle cx="160" cy="90" r="42" stroke="rgba(16,185,129,0.5)" strokeWidth="1" />
+            <circle cx="160" cy="90" r="68" stroke="rgba(56,189,248,0.28)" strokeWidth="1" />
           </svg>
-          <span className="relative z-10 rounded border border-emerald/30 bg-surface/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-emerald">
+          <span className="relative z-10 rounded border border-emerald/35 bg-surface/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-emerald">
             {category}
           </span>
         </div>

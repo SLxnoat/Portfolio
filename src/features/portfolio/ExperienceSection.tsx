@@ -26,12 +26,17 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
             <Briefcase className="h-4 w-4 text-emerald" aria-hidden="true" />
             <span>Industry &amp; Leadership</span>
           </h3>
-          <div className="space-y-6 border-l border-white/10 pl-6">
+          <div className="space-y-6 border-l border-emerald/25 pl-6">
             {workItems.map((item) => (
-              <div key={item.id} className="relative rounded-lg border border-white/[0.08] bg-surface p-5">
+              <div
+                key={item.id}
+                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-colors hover:border-emerald/40 hover:bg-surface-hover"
+              >
                 <span
                   className={`absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-canvas ${
-                    item.is_current ? 'bg-emerald' : 'bg-ink-muted'
+                    item.is_current
+                      ? 'bg-emerald shadow-[0_0_12px_rgba(16,185,129,0.75)]'
+                      : 'bg-ink-muted'
                   }`}
                   aria-hidden="true"
                 />
@@ -67,11 +72,14 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
             <GraduationCap className="h-4 w-4 text-cyan" aria-hidden="true" />
             <span>Education</span>
           </h3>
-          <div className="space-y-6 border-l border-white/10 pl-6">
+          <div className="space-y-6 border-l border-cyan/25 pl-6">
             {eduItems.map((item) => (
-              <div key={item.id} className="relative rounded-lg border border-white/[0.08] bg-surface p-5">
+              <div
+                key={item.id}
+                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-colors hover:border-cyan/40 hover:bg-surface-hover"
+              >
                 <span
-                  className="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-canvas bg-cyan"
+                  className="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-canvas bg-cyan shadow-[0_0_10px_rgba(56,189,248,0.65)]"
                   aria-hidden="true"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">

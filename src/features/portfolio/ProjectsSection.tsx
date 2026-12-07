@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, FolderGit2, X } from 'lucide-react';
 import { ProjectThumbnail } from '../../components/PlaceholderVisuals';
 import { PROJECT_CATEGORIES, type ProjectCategoryFilter } from '../../config/constants';
@@ -13,7 +13,18 @@ interface ProjectsSectionProps {
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryFilter>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const gridParallax = useParallax({ scrollFactor: 0.05, maxOffset: 8 });
+  const gridParallax = useParallax({ scrollFactor: 0.04, maxOffset: 8 });
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProject]);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'All') return projects;
@@ -61,14 +72,19 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" style={gridParallax.style}>
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, index) => {
             const safeRepo = validateUrl(project.repo_url);
             const safeLive = validateUrl(project.live_url);
+            const isHeroBento = activeCategory === 'All' && project.is_featured && index === 0;
 
             return (
               <article
                 key={project.id}
-                className="group flex flex-col overflow-hidden rounded-lg border border-white/[0.08] bg-surface transition-colors hover:border-emerald/40 hover:bg-surface-hover"
+                className={`group flex flex-col overflow-hidden rounded-lg border bg-surface transition-all duration-300 hover:border-emerald/45 hover:bg-surface-hover hover:shadow-[0_0_24px_rgba(16,185,129,0.08)] ${
+                  isHeroBento
+                    ? 'border-emerald/25 lg:col-span-2'
+                    : 'border-white/[0.08]'
+                }`}
               >
                 <button
                   type="button"
@@ -95,11 +111,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                     )}
                   </div>
 
-                  <h3 className="font-display text-lg font-semibold text-ink">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="text-left hover:text-emerald transition-colors"
+                      className="text-left transition-colors hover:text-emerald"
                     >
                       {project.title}
                     </button>
@@ -116,7 +132,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   )}
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tech_stack.slice(0, 5).map((tech) => (
+                    {project.tech_stack.slice(0, isHeroBento ? 7 : 5).map((tech) => (
                       <span
                         key={tech}
                         className="rounded border border-white/10 bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-muted"
@@ -169,17 +185,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
       )}
 
-      {/* Case Study Modal */}
+      {/* Glassmorphic Case Study Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-title"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-white/15 bg-surface p-6 shadow-2xl"
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-emerald/30 bg-surface/95 p-6 shadow-2xl backdrop-blur-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-start justify-between gap-4 border-b border-white/10 pb-4">
@@ -194,10 +210,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="rounded border border-white/10 p-1.5 text-ink-secondary hover:text-ink"
+                className="inline-flex items-center gap-1 rounded border border-white/10 px-2 py-1 font-mono text-xs text-ink-secondary hover:text-ink"
                 aria-label="Close case study"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <span>[ESC]</span>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 

@@ -20,6 +20,60 @@
   background-size: 48px 48px;
 }
 
+.bg-telemetry-dots {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes fadeInUpEditorial {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes terminalShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20%,
+  60% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  40%,
+  80% {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+.animate-editorial-in {
+  animation: fadeInUpEditorial 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cursor-blink {
+  animation: blinkCursor 1.05s steps(1, end) infinite;
+}
+
+.animate-terminal-shake {
+  animation: terminalShake 0.36s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -21,6 +21,7 @@ export function TerminalAuthModal({
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState<'idle' | 'verifying' | 'denied' | 'granted'>('idle');
   const [errorText, setErrorText] = useState('');
+  const [shakeKey, setShakeKey] = useState(0);
   const passwordRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export function TerminalAuthModal({
     setPassword('');
     setStatus('idle');
     setErrorText('');
+    setShakeKey(0);
     const timer = window.setTimeout(() => {
       passwordRef.current?.focus();
     }, 10);
@@ -47,11 +49,16 @@ export function TerminalAuthModal({
 
   if (!isOpen) return null;
 
+  const triggerShake = () => {
+    setShakeKey((k) => k + 1);
+  };
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!email.trim() || !password) {
       setStatus('denied');
       setErrorText('[ACCESS_DENIED] Email and password are required.');
+      triggerShake();
       return;
     }
 
@@ -65,6 +72,7 @@ export function TerminalAuthModal({
       setStatus('denied');
       setErrorText(`[ACCESS_DENIED] ${normalizeError(err, 'Authentication failed')}`);
       setPassword('');
+      triggerShake();
       passwordRef.current?.focus();
     }
   };
@@ -78,15 +86,24 @@ export function TerminalAuthModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-lg border border-emerald/60 bg-canvas p-6 font-mono text-sm shadow-2xl"
+        key={shakeKey}
+        className={`w-full max-w-md overflow-hidden rounded-lg border border-emerald/60 bg-canvas font-mono text-sm shadow-2xl ${
+          status === 'denied' ? 'animate-terminal-shake border-red-500/70' : ''
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2 text-emerald">
-            <Terminal className="h-4 w-4" aria-hidden="true" />
-            <h2 id="sudo-modal-title" className="font-semibold tracking-tight">
-              &gt; sudo su admin
-            </h2>
+        {/* Terminal Chrome Header */}
+        <div className="flex items-center justify-between border-b border-white/10 bg-surface px-4 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald/80" aria-hidden="true" />
+            <div className="ml-2 flex items-center gap-1.5 text-xs text-ink-secondary">
+              <Terminal className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
+              <h2 id="sudo-modal-title" className="font-semibold tracking-tight text-ink">
+                bash — sudo su admin
+              </h2>
+            </div>
           </div>
           <button
             type="button"
@@ -99,73 +116,80 @@ export function TerminalAuthModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="sudo-admin-email" className="mb-1.5 block text-xs uppercase tracking-wider text-ink-secondary">
-              admin_identity
-            </label>
-            <input
-              id="sudo-admin-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@example.com"
-              className="w-full rounded border border-white/10 bg-surface px-3 py-2 text-ink outline-none focus:border-emerald"
-              autoComplete="email"
-              required
-            />
-          </div>
+        <div className="p-6">
+          <p className="mb-4 flex items-center gap-1.5 text-xs text-emerald">
+            <span>&gt; sudo su admin</span>
+            <span className="animate-cursor-blink inline-block h-3.5 w-2 bg-emerald" aria-hidden="true" />
+          </p>
 
-          <div>
-            <label htmlFor="sudo-admin-password" className="mb-1.5 block text-xs uppercase tracking-wider text-ink-secondary">
-              passphrase
-            </label>
-            <input
-              ref={passwordRef}
-              id="sudo-admin-password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••••••"
-              className="w-full rounded border border-white/10 bg-surface px-3 py-2 text-ink outline-none focus:border-emerald"
-              autoComplete="current-password"
-              required
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="sudo-admin-email" className="mb-1.5 block text-xs uppercase tracking-wider text-ink-secondary">
+                admin_identity
+              </label>
+              <input
+                id="sudo-admin-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@example.com"
+                className="w-full rounded border border-white/10 bg-surface px-3 py-2 text-ink outline-none focus:border-emerald"
+                autoComplete="email"
+                required
+              />
+            </div>
 
-          {status === 'verifying' && (
-            <p className="text-xs text-cyan" role="status">
-              [AUTH_VERIFYING...] Checking Supabase session token
-            </p>
-          )}
-          {status === 'granted' && (
-            <p className="text-xs text-emerald" role="status">
-              [SESSION_GRANTED] Opening /#/admin workspace...
-            </p>
-          )}
-          {status === 'denied' && errorText && (
-            <p className="text-xs text-red-400" role="alert">
-              {errorText}
-            </p>
-          )}
+            <div>
+              <label htmlFor="sudo-admin-password" className="mb-1.5 block text-xs uppercase tracking-wider text-ink-secondary">
+                passphrase
+              </label>
+              <input
+                ref={passwordRef}
+                id="sudo-admin-password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••••"
+                className="w-full rounded border border-white/10 bg-surface px-3 py-2 text-ink outline-none focus:border-emerald"
+                autoComplete="current-password"
+                required
+              />
+            </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded border border-white/10 px-3 py-1.5 text-xs text-ink-secondary hover:border-white/25 hover:text-ink"
-            >
-              Abort
-            </button>
-            <button
-              type="submit"
-              disabled={status === 'verifying'}
-              className="rounded bg-emerald px-4 py-1.5 text-xs font-semibold text-canvas hover:bg-emerald/90 disabled:opacity-60"
-            >
-              Authenticate
-            </button>
-          </div>
-        </form>
+            {status === 'verifying' && (
+              <p className="text-xs text-cyan" role="status">
+                [AUTH_VERIFYING...] Checking Supabase session token
+              </p>
+            )}
+            {status === 'granted' && (
+              <p className="text-xs text-emerald" role="status">
+                [SESSION_GRANTED] Opening /#/admin workspace...
+              </p>
+            )}
+            {status === 'denied' && errorText && (
+              <p className="text-xs text-red-400" role="alert">
+                {errorText}
+              </p>
+            )}
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded border border-white/10 px-3 py-1.5 text-xs text-ink-secondary hover:border-white/25 hover:text-ink"
+              >
+                Abort
+              </button>
+              <button
+                type="submit"
+                disabled={status === 'verifying'}
+                className="rounded bg-emerald px-4 py-1.5 text-xs font-semibold text-canvas hover:bg-emerald/90 disabled:opacity-60"
+              >
+                Authenticate
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

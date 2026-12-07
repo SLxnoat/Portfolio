@@ -22,9 +22,11 @@ export function CapabilitiesSection({ skills }: CapabilitiesSectionProps) {
           return (
             <div
               key={group.id}
-              className="rounded-lg border border-white/[0.08] bg-surface p-5 transition-colors hover:border-white/20"
+              className={`rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:bg-surface-hover ${
+                isCyan ? 'hover:border-cyan/40' : 'hover:border-emerald/40'
+              }`}
             >
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3">
                 <h3
                   className={`font-mono text-xs font-semibold uppercase tracking-wider ${
                     isCyan ? 'text-cyan' : 'text-emerald'
@@ -33,7 +35,11 @@ export function CapabilitiesSection({ skills }: CapabilitiesSectionProps) {
                   {group.group_name}
                 </h3>
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${isCyan ? 'bg-cyan' : 'bg-emerald'}`}
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isCyan
+                      ? 'bg-cyan shadow-[0_0_8px_rgba(56,189,248,0.8)]'
+                      : 'bg-emerald shadow-[0_0_8px_rgba(16,185,129,0.8)]'
+                  }`}
                   aria-hidden="true"
                 />
               </div>
@@ -42,7 +48,7 @@ export function CapabilitiesSection({ skills }: CapabilitiesSectionProps) {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded border border-white/10 bg-canvas px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                    className="rounded border border-white/10 bg-canvas px-2.5 py-1 font-mono text-xs text-ink-secondary transition-colors hover:border-white/25 hover:text-ink"
                   >
                     {item}
                   </span>
