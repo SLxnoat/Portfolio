@@ -1,6 +1,7 @@
 import { ArrowDownRight, FileDown, MapPin } from 'lucide-react';
 import { AvatarFrame } from '../../components/PlaceholderVisuals';
 import { useParallax } from '../../hooks/useParallax';
+import { useTilt3D } from '../../hooks/useTilt3D';
 import type { ProfileSettings } from '../../types/portfolio';
 import { validateUrl } from '../../utils/sanitize';
 
@@ -9,20 +10,16 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ profile }: HeroSectionProps) {
-  const copyParallax = useParallax({ scrollFactor: 0.08, maxOffset: 10 });
-  const frameParallax = useParallax({
-    scrollFactor: 0.14,
-    pointerStrength: 7,
-    maxOffset: 16,
-    enablePointer: true,
-  });
+  const copyParallax = useParallax({ scrollFactor: 0.08, maxOffset: 12 });
+  const frameParallax = useParallax({ scrollFactor: 0.12, maxOffset: 16 });
+  const monolithTilt = useTilt3D({ maxTilt: 8, perspective: 1100, scale: 1.02 });
 
   const safeResumeUrl = validateUrl(profile.resume_url);
 
   return (
     <section id="top" className="relative mx-auto max-w-6xl px-4 pb-24 pt-16 sm:px-6 md:pt-24">
       <div className="grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-7" style={copyParallax.style}>
+        <div className="lg:col-span-7" style={copyParallax.mid.style}>
           <div
             className="animate-editorial-in mb-5 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-surface/90 px-3.5 py-1.5 font-mono text-xs text-ink-secondary backdrop-blur-sm"
             style={{ animationDelay: '0ms' }}
@@ -101,16 +98,20 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </div>
         </div>
 
+        {/* 3D Hero Monolith Stage */}
         <div
-          className="animate-editorial-in lg:col-span-5"
-          style={{ ...frameParallax.style, animationDelay: '180ms' }}
+          className="animate-editorial-in perspective-1200 lg:col-span-5"
+          style={{ ...frameParallax.near.style, animationDelay: '180ms' }}
         >
-          <AvatarFrame
-            avatarUrl={profile.avatar_url}
-            fullName={profile.full_name}
-            monogram={profile.monogram}
-            locationLabel={profile.location}
-          />
+          <div style={monolithTilt.style} {...monolithTilt.handlers}>
+            <AvatarFrame
+              avatarUrl={profile.avatar_url}
+              fullName={profile.full_name}
+              monogram={profile.monogram}
+              locationLabel={profile.location}
+              isAvailable={profile.is_available}
+            />
+          </div>
         </div>
       </div>
     </section>

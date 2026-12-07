@@ -1,4 +1,5 @@
 import { Briefcase, GraduationCap } from 'lucide-react';
+import { useParallax } from '../../hooks/useParallax';
 import type { Experience } from '../../types/portfolio';
 
 interface ExperienceSectionProps {
@@ -6,6 +7,7 @@ interface ExperienceSectionProps {
 }
 
 export function ExperienceSection({ experience }: ExperienceSectionProps) {
+  const timelineParallax = useParallax({ scrollFactor: 0.04, maxOffset: 8 });
   const workItems = experience.filter((e) => e.entry_type === 'work');
   const eduItems = experience.filter((e) => e.entry_type === 'education');
 
@@ -20,22 +22,26 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
         </h2>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-12">
+      <div className="grid gap-12 lg:grid-cols-12" style={timelineParallax.mid.style}>
         <div className="lg:col-span-7">
           <h3 className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-secondary">
             <Briefcase className="h-4 w-4 text-emerald" aria-hidden="true" />
             <span>Industry &amp; Leadership</span>
           </h3>
-          <div className="space-y-6 border-l border-emerald/25 pl-6">
+          <div className="relative space-y-6 pl-6">
+            <span
+              className="pointer-events-none absolute bottom-2 left-0 top-2 w-px bg-gradient-to-b from-emerald via-emerald/35 to-transparent"
+              aria-hidden="true"
+            />
             {workItems.map((item) => (
               <div
                 key={item.id}
-                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-colors hover:border-emerald/40 hover:bg-surface-hover"
+                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald/45 hover:bg-surface-hover hover:shadow-[0_10px_28px_rgba(16,185,129,0.08)]"
               >
                 <span
-                  className={`absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-canvas ${
+                  className={`absolute -left-[30px] top-6 h-3 w-3 rounded-full border-2 border-canvas ${
                     item.is_current
-                      ? 'bg-emerald shadow-[0_0_12px_rgba(16,185,129,0.75)]'
+                      ? 'bg-emerald shadow-[0_0_12px_rgba(16,185,129,0.85)]'
                       : 'bg-ink-muted'
                   }`}
                   aria-hidden="true"
@@ -72,14 +78,18 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
             <GraduationCap className="h-4 w-4 text-cyan" aria-hidden="true" />
             <span>Education</span>
           </h3>
-          <div className="space-y-6 border-l border-cyan/25 pl-6">
+          <div className="relative space-y-6 pl-6">
+            <span
+              className="pointer-events-none absolute bottom-2 left-0 top-2 w-px bg-gradient-to-b from-cyan via-cyan/35 to-transparent"
+              aria-hidden="true"
+            />
             {eduItems.map((item) => (
               <div
                 key={item.id}
-                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-colors hover:border-cyan/40 hover:bg-surface-hover"
+                className="relative rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/45 hover:bg-surface-hover hover:shadow-[0_10px_28px_rgba(56,189,248,0.08)]"
               >
                 <span
-                  className="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-canvas bg-cyan shadow-[0_0_10px_rgba(56,189,248,0.65)]"
+                  className="absolute -left-[30px] top-6 h-3 w-3 rounded-full border-2 border-canvas bg-cyan shadow-[0_0_10px_rgba(56,189,248,0.7)]"
                   aria-hidden="true"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">

@@ -87,7 +87,7 @@ export function TerminalAuthModal({
     >
       <div
         key={shakeKey}
-        className={`w-full max-w-md overflow-hidden rounded-lg border border-emerald/60 bg-canvas font-mono text-sm shadow-2xl ${
+        className={`animate-cinematic-modal w-full max-w-md overflow-hidden rounded-lg border border-emerald/60 bg-canvas font-mono text-sm shadow-2xl ${
           status === 'denied' ? 'animate-terminal-shake border-red-500/70' : ''
         }`}
         onClick={(e) => e.stopPropagation()}

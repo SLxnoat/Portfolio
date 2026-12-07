@@ -20,8 +20,7 @@ export function PublicPortfolioPage() {
   const navigate = useNavigate();
   const [isSudoOpen, setIsSudoOpen] = useState(false);
 
-  const gridParallax = useParallax({ scrollFactor: 0.12, maxOffset: 20 });
-  const dotsParallax = useParallax({ scrollFactor: 0.2, maxOffset: 28 });
+  const depthParallax = useParallax({ scrollFactor: 0.16, maxOffset: 28 });
   const spotlightParallax = useParallax({
     scrollFactor: 0,
     pointerStrength: 180,
@@ -41,29 +40,44 @@ export function PublicPortfolioPage() {
 
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
-      {/* Multi-layer GPU Parallax Telemetry Background */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 bg-telemetry-grid opacity-55"
-        style={gridParallax.style}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none fixed inset-0 z-0 bg-telemetry-dots opacity-35"
-        style={dotsParallax.style}
-        aria-hidden="true"
-      />
-      {!spotlightParallax.isReducedMotion && (
+      {/* Multi-Plane 3D Z-Space Perspective Backdrop */}
+      <div className="perspective-1200 pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {/* Far Plane: Deep Coordinate Grid + Emerald Volumetric Rim Flare */}
+        <div className="absolute inset-0 bg-telemetry-grid opacity-50" style={depthParallax.far.style} />
         <div
-          className="pointer-events-none fixed left-1/2 top-1/2 z-0 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35"
+          className="absolute -left-24 -top-24 h-[520px] w-[520px] rounded-full opacity-35"
           style={{
-            background:
-              'radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(56,189,248,0.06) 40%, transparent 72%)',
-            transform: `translate3d(calc(-50% + ${spotlightParallax.x}px), calc(-50% + ${spotlightParallax.y}px), 0)`,
-            willChange: 'transform',
+            ...depthParallax.far.style,
+            background: 'radial-gradient(circle, rgba(16,185,129,0.16) 0%, transparent 70%)',
           }}
-          aria-hidden="true"
         />
-      )}
+
+        {/* Mid Plane: Telemetry Dots + Cyan Volumetric Rim Flare */}
+        <div className="absolute inset-0 bg-telemetry-dots opacity-35" style={depthParallax.mid.style} />
+        <div
+          className="absolute -bottom-28 -right-20 h-[480px] w-[480px] rounded-full opacity-30"
+          style={{
+            ...depthParallax.mid.style,
+            background: 'radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 70%)',
+          }}
+        />
+
+        {/* Pointer Spotlight */}
+        {!spotlightParallax.isReducedMotion && (
+          <div
+            className="absolute left-1/2 top-1/2 h-[640px] w-[640px] rounded-full opacity-35"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(56,189,248,0.06) 40%, transparent 72%)',
+              transform: `translate3d(calc(-50% + ${spotlightParallax.x}px), calc(-50% + ${spotlightParallax.y}px), 0)`,
+              willChange: 'transform',
+            }}
+          />
+        )}
+
+        {/* Cinematic Vignette */}
+        <div className="bg-cinematic-vignette absolute inset-0" />
+      </div>
 
       <SectionTelemetryRail />
 

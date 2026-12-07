@@ -8,10 +8,19 @@ export interface UseParallaxOptions {
   disabled?: boolean;
 }
 
+export interface ParallaxLayerOffset {
+  x: number;
+  y: number;
+  style: CSSProperties;
+}
+
 export interface ParallaxOffset {
   x: number;
   y: number;
   style: CSSProperties;
+  far: ParallaxLayerOffset;
+  mid: ParallaxLayerOffset;
+  near: ParallaxLayerOffset;
   isReducedMotion: boolean;
 }
 
@@ -26,9 +35,20 @@ function getPrefersReducedMotion(): boolean {
   return Boolean(window.matchMedia('(prefers-reduced-motion: reduce)')?.matches);
 }
 
+function makeLayer(x: number, y: number, active: boolean): ParallaxLayerOffset {
+  return {
+    x,
+    y,
+    style: {
+      transform: `translate3d(${x}px, ${y}px, 0)`,
+      willChange: active ? 'transform' : 'auto',
+    },
+  };
+}
+
 /**
- * Computes bounded GPU-composited translate3d parallax offsets using passive
- * listeners throttled with requestAnimationFrame.
+ * Computes bounded GPU-composited translate3d parallax offsets (far/mid/near)
+ * using passive listeners throttled with requestAnimationFrame.
  */
 export function useParallax({
   scrollFactor = 0.15,
@@ -115,8 +135,9 @@ export function useParallax({
     };
   }, [disabled, enablePointer, isReducedMotion, maxOffset, pointerStrength, scrollFactor]);
 
-  const effectiveX = disabled || isReducedMotion ? 0 : offset.x;
-  const effectiveY = disabled || isReducedMotion ? 0 : offset.y;
+  const active = !(disabled || isReducedMotion);
+  const effectiveX = active ? offset.x : 0;
+  const effectiveY = active ? offset.y : 0;
 
   return {
     x: effectiveX,
@@ -124,7 +145,10 @@ export function useParallax({
     isReducedMotion,
     style: {
       transform: `translate3d(${effectiveX}px, ${effectiveY}px, 0)`,
-      willChange: disabled || isReducedMotion ? 'auto' : 'transform',
+      willChange: active ? 'transform' : 'auto',
     },
+    far: makeLayer(Math.round(effectiveX * 0.5 * 100) / 100, Math.round(effectiveY * 0.5 * 100) / 100, active),
+    mid: makeLayer(effectiveX, effectiveY, active),
+    near: makeLayer(Math.round(effectiveX * 1.45 * 100) / 100, Math.round(effectiveY * 1.45 * 100) / 100, active),
   };
 }

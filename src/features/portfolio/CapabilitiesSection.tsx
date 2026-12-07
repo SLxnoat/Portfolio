@@ -16,14 +16,16 @@ export function CapabilitiesSection({ skills }: CapabilitiesSectionProps) {
         </h2>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="perspective-1200 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((group) => {
           const isCyan = group.accent_tone === 'cyan';
           return (
             <div
               key={group.id}
-              className={`rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:bg-surface-hover ${
-                isCyan ? 'hover:border-cyan/40' : 'hover:border-emerald/40'
+              className={`rounded-lg border border-white/[0.08] bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-surface-hover ${
+                isCyan
+                  ? 'hover:border-cyan/45 hover:shadow-[0_12px_30px_rgba(56,189,248,0.08)]'
+                  : 'hover:border-emerald/45 hover:shadow-[0_12px_30px_rgba(16,185,129,0.08)]'
               }`}
             >
               <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3">

@@ -25,6 +25,35 @@
   background-size: 24px 24px;
 }
 
+.bg-cinematic-vignette {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 45%,
+    rgba(9, 9, 11, 0.55) 82%,
+    rgba(9, 9, 11, 0.92) 100%
+  );
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.z-plane-15 {
+  transform: translate3d(0, 0, 15px);
+}
+
+.z-plane-35 {
+  transform: translate3d(0, 0, 35px);
+}
+
+.z-plane-55 {
+  transform: translate3d(0, 0, 55px);
+}
+
 @keyframes fadeInUpEditorial {
   from {
     opacity: 0;
@@ -33,6 +62,17 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cinematicModalIn {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 20px, -40px) scale3d(0.96, 0.96, 1);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) scale3d(1, 1, 1);
   }
 }
 
@@ -66,6 +106,10 @@
   animation: fadeInUpEditorial 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.animate-cinematic-modal {
+  animation: cinematicModalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .animate-cursor-blink {
   animation: blinkCursor 1.05s steps(1, end) infinite;
 }
@@ -82,5 +126,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .z-plane-15,
+  .z-plane-35,
+  .z-plane-55 {
+    transform: translate3d(0, 0, 0) !important;
   }
 }
