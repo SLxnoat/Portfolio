@@ -5,6 +5,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         revealEls.forEach((el) => el.classList.add('revealed'));
     } else {
+        document.documentElement.classList.add('js-reveal');
+        const revealIfVisible = (el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 60) {
+                el.classList.add('revealed');
+                return true;
+            }
+            return false;
+        };
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -12,8 +22,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
-        revealEls.forEach((el) => observer.observe(el));
+        }, { threshold: 0, rootMargin: '60px 0px' });
+
+        revealEls.forEach((el) => {
+            if (!revealIfVisible(el)) {
+                observer.observe(el);
+            }
+        });
     }
 
     // Project role filter tabs
