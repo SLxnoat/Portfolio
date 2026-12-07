@@ -73,9 +73,13 @@ export function HeroSection({ profile, projectCount, skillGroupCount }: HeroSect
           <div data-anime="hero" className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-cosmic to-cyan-rim px-5 py-2.5 text-sm font-semibold text-canvas shadow-[0_0_24px_rgba(0,229,255,0.25)] transition-opacity hover:opacity-90"
             >
-              <span>Explore Work</span>
+              <span>Explore Projects</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
@@ -93,6 +97,10 @@ export function HeroSection({ profile, projectCount, skillGroupCount }: HeroSect
 
             <a
               href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-surface/90 px-5 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-cosmic/60 hover:text-ink"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />

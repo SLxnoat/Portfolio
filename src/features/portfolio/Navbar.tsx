@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import type { ProfileSettings } from '../../types/portfolio';
 import { validateUrl } from '../../utils/sanitize';
 
@@ -6,14 +7,19 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#capabilities', label: 'Capabilities' },
-  { href: '#contact', label: 'Contact' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'contact', label: 'Contact' },
 ] as const;
 
 export function Navbar({ profile }: NavbarProps) {
   const safeResumeUrl = validateUrl(profile.resume_url);
+
+  const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-canvas/75 shadow-[0_4px_24px_rgba(42,14,97,0.35)] backdrop-blur-md">
@@ -23,6 +29,7 @@ export function Navbar({ profile }: NavbarProps) {
       >
         <a
           href="#top"
+          onClick={(e) => scrollToSection(e, 'top')}
           className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-ink transition-colors hover:text-cyan-rim"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded border border-cosmic/60 bg-surface font-mono text-xs text-cyan-rim shadow-[0_0_12px_rgba(112,66,248,0.4)]">
@@ -34,8 +41,9 @@ export function Navbar({ profile }: NavbarProps) {
         <div className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map((item) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => scrollToSection(e, item.id)}
               className="text-sm text-ink-secondary transition-colors hover:text-ink"
             >
               {item.label}

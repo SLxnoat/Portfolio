@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 
 const SECTIONS = [
-  { id: 'top', label: '01 // HERO' },
-  { id: 'projects', label: '02 // WORK' },
-  { id: 'experience', label: '03 // TIMELINE' },
-  { id: 'capabilities', label: '04 // STACK' },
+  { id: 'top', label: '01 // OVERVIEW' },
+  { id: 'projects', label: '02 // PROJECTS' },
+  { id: 'experience', label: '03 // EXPERIENCE' },
+  { id: 'capabilities', label: '04 // CAPABILITIES' },
 ] as const;
 
 export function SectionTelemetryRail() {
@@ -34,6 +34,11 @@ export function SectionTelemetryRail() {
     return () => observer.disconnect();
   }, []);
 
+  const handleJump = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <aside
       className="fixed right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
@@ -50,14 +55,15 @@ export function SectionTelemetryRail() {
               <li key={sec.id}>
                 <a
                   href={`#${sec.id}`}
+                  onClick={(e) => handleJump(e, sec.id)}
                   className={`flex items-center justify-end gap-2 font-mono text-[11px] transition-colors ${
-                    isActive ? 'text-emerald' : 'text-ink-muted hover:text-ink-secondary'
+                    isActive ? 'text-cyan-rim' : 'text-ink-muted hover:text-ink-secondary'
                   }`}
                 >
                   <span>{sec.label}</span>
                   <span
                     className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                      isActive ? 'bg-emerald shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'bg-white/15'
+                      isActive ? 'bg-cyan-rim shadow-[0_0_8px_rgba(0,229,255,0.8)]' : 'bg-white/15'
                     }`}
                     aria-hidden="true"
                   />
