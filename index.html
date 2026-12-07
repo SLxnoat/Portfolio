@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
-    <meta id="meta-description" name="description" content="Official Portfolio of Charuka Mayura Bandara - AI/ML Engineer and Deep Learning Specialist. Explore innovative projects in NLP, Credit Scoring, and AI Agents.">
-    <meta id="meta-keywords" name="keywords" content="AI Engineer, ML Engineer, Deep Learning, NLP, Portfolio, Charuka Mayura, Sri Lanka, Tech Arsenal, Innovation">
+    <meta id="meta-description" name="description" content="Charuka Mayura Bandara — AI / ML & Full-Stack Engineer. Building production AI agents, machine learning pipelines, and full-stack SaaS platforms.">
+    <meta id="meta-keywords" name="keywords" content="AI Engineer, ML Engineer, Full-Stack Engineer, LangGraph, FastAPI, Next.js, React Native, Sri Lanka, Charuka Mayura Bandara">
     <meta id="meta-author" name="author" content="Charuka Mayura Bandara">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta id="meta-og-url" property="og:url" content="https://slxnoat.github.io/portfolio/">
-    <meta id="meta-og-title" property="og:title" content="Charuka Mayura Bandara | AI/ML Intelligence Engineer">
-    <meta id="meta-og-description" property="og:description" content="Explore the innovative tech arsenal and AI projects built by Charuka Mayura. Full-stack ML integration and deep learning solutions.">
-    <meta id="meta-og-image" property="og:image" content="https://slxnoat.github.io/portfolio/assets/og-image.jpg">
+    <meta id="meta-og-url" property="og:url" content="https://slxnoat.github.io/Portfolio/">
+    <meta id="meta-og-title" property="og:title" content="Charuka Mayura Bandara | AI / ML & Full-Stack Engineer">
+    <meta id="meta-og-description" property="og:description" content="AI / ML & Full-Stack Engineer specializing in autonomous AI agents, predictive ML pipelines, and production web/mobile systems.">
+    <meta id="meta-og-image" property="og:image" content="https://slxnoat.github.io/Portfolio/avatar/profile.jpg">
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta id="meta-tw-title" property="twitter:title" content="Charuka Mayura | AI/ML Specialist">
-    <meta id="meta-tw-description" property="twitter:description" content="Building the next generation of intelligent systems. Check out my system portfolio.">
-    <link id="link-canonical" rel="canonical" href="https://slxnoat.github.io/portfolio/">
-    
-    <title id="page-title">Charuka Mayura Bandara | AI/ML System Engineer</title>
+    <meta id="meta-tw-title" property="twitter:title" content="Charuka Mayura Bandara | AI / ML & Full-Stack Engineer">
+    <meta id="meta-tw-description" property="twitter:description" content="AI / ML & Full-Stack Engineer specializing in autonomous AI agents, predictive ML pipelines, and production web/mobile systems.">
+    <meta property="twitter:image" content="https://slxnoat.github.io/Portfolio/avatar/profile.jpg">
+    <link id="link-canonical" rel="canonical" href="https://slxnoat.github.io/Portfolio/">
+
+    <title id="page-title">Charuka Mayura Bandara | AI / ML &amp; Full-Stack Engineer</title>
 
     <!-- Structured Data (JSON-LD) -->
     <script id="schema-json" type="application/ld+json">
@@ -29,13 +30,14 @@
       "@context": "https://schema.org/",
       "@type": "Person",
       "name": "Charuka Mayura Bandara",
-      "jobTitle": "AI/ML Engineer",
-      "url": "https://slxnoat.github.io/portfolio/",
+      "jobTitle": "AI / ML & Full-Stack Engineer",
+      "url": "https://slxnoat.github.io/Portfolio/",
+      "image": "https://slxnoat.github.io/Portfolio/avatar/profile.jpg",
       "sameAs": [
-        "https://linkedin.com/in/charuka-mayura",
+        "https://www.linkedin.com/in/charuka-mayura",
         "https://github.com/SLxnoat"
       ],
-      "description": "Aspiring AI/ML Specialist dedicated to building high-accuracy predictive models and LLM agents."
+      "description": "AI / ML & Full-Stack Engineer building production AI agents, predictive ML systems, and full-stack web & mobile applications."
     }
     </script>
 
@@ -51,21 +53,595 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark cyber-navbar fixed-top" aria-label="Primary Navigation">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#"><span class="gradient-text">Charuka Mayura Bandara</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav gap-3">
+                        <li class="nav-item"><a class="nav-link text-uppercase" style="letter-spacing:1px; font-size:0.9rem;" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link text-uppercase" style="letter-spacing:1px; font-size:0.9rem;" href="#experience">Experience</a></li>
+                        <li class="nav-item"><a class="nav-link text-uppercase" style="letter-spacing:1px; font-size:0.9rem;" href="#projects">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link text-uppercase" style="letter-spacing:1px; font-size:0.9rem;" href="#skills">Skills</a></li>
+                        <li class="nav-item"><a class="nav-link text-uppercase" style="letter-spacing:1px; font-size:0.9rem;" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-    <!-- Main Client UI Container -->
-    <div id="client-app">
-        <!-- Dynamic Content Injected Here -->
-    </div>
+    <main id="client-app">
+        <!-- Hero Section -->
+        <section class="hero-section position-relative d-flex align-items-center" style="min-height: 100vh; overflow: hidden; padding-top: 80px;">
+            <div class="position-absolute fw-bolder text-uppercase" style="font-size: 18vw; color: rgba(255,255,255,0.015); top: 10%; left: -5%; z-index: 0; user-select: none; pointer-events: none; white-space: nowrap;" aria-hidden="true">ENGINEER</div>
+            <div class="hero-glow" style="width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%); top: -20%; left: -10%;" aria-hidden="true"></div>
+            <div class="hero-glow-2" style="width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(185, 0, 255, 0.1) 0%, transparent 70%); bottom: -10%; right: -10%;" aria-hidden="true"></div>
 
-    <!-- Hidden Admin Panel Overlay -->
-    <div id="admin-panel" class="admin-overlay d-none">
-        <!-- Dynamic Admin Content Injected Here -->
-    </div>
+            <div class="container position-relative z-1 py-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7 text-center text-lg-start pe-lg-5">
+                        <div class="d-inline-flex align-items-center glass-card px-3 py-2 rounded-pill shadow-sm mb-3 animate-user-intro" style="border-left: 2px solid #28a745; background: rgba(40, 167, 69, 0.08);">
+                            <span class="badge rounded-pill bg-success me-2" style="width: 8px; height: 8px; padding: 0;" aria-hidden="true"></span>
+                            <span class="font-monospace small fw-semibold text-light" style="letter-spacing: 0.4px;">Gampaha / Colombo &middot; Open to Onsite, Hybrid &amp; Remote Associate / Junior / Intern roles</span>
+                        </div>
+
+                        <h1 class="display-2 fw-bolder mb-3 animate-name text-white" style="text-shadow: 0 10px 30px rgba(0,0,0,0.5);">Charuka Mayura Bandara</h1>
+                        <h2 class="h2 mb-4 animate-role font-monospace">
+                            <span class="text-secondary" aria-hidden="true">&gt; </span>
+                            <span class="gradient-text fw-bold">AI / ML &amp; Full-Stack Engineer</span>
+                        </h2>
+                        <p class="lead text-secondary mb-5 max-w-lg mx-auto mx-lg-0 animate-tagline" style="line-height: 1.8;">
+                            IT undergraduate &amp; engineering intern building autonomous AI agents, high-accuracy ML pipelines, and production web &amp; mobile systems.
+                        </p>
+
+                        <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap animate-actions mb-5">
+                            <a href="#projects" class="btn btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg hover-lift" style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); color: #000; border: none;">
+                                Explore Projects <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                            </a>
+                            <a href="./assets/Charuka_Mayura_Bandara_CV.pdf" download="Charuka_Mayura_Bandara_CV.pdf" class="btn btn-lg btn-outline-info rounded-pill px-5 py-3 fw-bold shadow-lg hover-lift">
+                                <i class="fas fa-file-download me-2" aria-hidden="true"></i>Download CV
+                            </a>
+                        </div>
+
+                        <div class="animate-socials d-flex align-items-center gap-4 justify-content-center justify-content-lg-start border-top border-secondary pt-4 mt-4" style="border-color: rgba(255,255,255,0.08) !important;">
+                            <span class="text-secondary small text-uppercase fw-bold">Connect:</span>
+                            <a href="https://github.com/SLxnoat" target="_blank" rel="noopener noreferrer" class="text-secondary fs-4 hover-white" aria-label="GitHub Profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/charuka-mayura" target="_blank" rel="noopener noreferrer" class="text-secondary fs-4 hover-white" aria-label="LinkedIn Profile"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                            <a href="mailto:charuka03bc@gmail.com" class="text-secondary fs-4 hover-white" aria-label="Email Charuka Mayura Bandara"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 text-center position-relative mt-5 mt-lg-0 animate-name">
+                        <div class="hero-portal mx-auto" style="width: 380px; height: 480px; max-width: 100%;">
+                            <div class="hero-portal-inner">
+                                <img src="avatar/profile.jpg" alt="Charuka Mayura Bandara portrait" class="w-100 h-100 object-fit-cover" style="object-position: center top;" loading="eager">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5 position-relative mt-4 reveal">
+            <div class="position-absolute fw-bolder text-uppercase" style="font-size: 16vw; color: rgba(255,255,255,0.02); top: -80px; left: -20px; z-index: 0; user-select: none; pointer-events: none; overflow: hidden; white-space: nowrap;" aria-hidden="true">ABOUT</div>
+            <div class="container position-relative z-1">
+                <div class="d-flex align-items-center mb-5">
+                    <div class="flex-grow-1 me-4 rounded-pill" style="height: 3px; background: linear-gradient(90deg, transparent, var(--accent-primary)); opacity: 0.5;"></div>
+                    <h2 class="m-0 gradient-text d-inline-block display-5 fw-bold font-monospace">&lt;About /&gt;</h2>
+                    <div class="flex-grow-1 ms-4 rounded-pill" style="height: 3px; background: linear-gradient(270deg, transparent, var(--accent-secondary)); opacity: 0.5;"></div>
+                </div>
+                <div class="row align-items-stretch g-4">
+                    <div class="col-lg-7">
+                        <div class="glass-card h-100 position-relative overflow-hidden p-4 p-md-5" style="border-left: 4px solid var(--accent-secondary);">
+                            <p class="text-light mb-3" style="font-size: 1.1rem; line-height: 1.85; font-weight: 300;">
+                                IT undergraduate (BSc Hons, Horizon Campus) and Intern at <strong>Electricity Distribution Lanka (Pvt) Ltd (EDL)</strong>, where I build enterprise IT service-desk tooling with FastAPI, React, React Native/Expo, and PostgreSQL under ISO/IEC 20000-1 &amp; 27001 practices.
+                            </p>
+                            <p class="text-light mb-0" style="font-size: 1.1rem; line-height: 1.85; font-weight: 300;">
+                                Outside my internship, I serve as <strong>Tech Lead &amp; AI/System Architect at Repo-Rangers</strong> (leading a 5-person crew across multi-tenant SaaS, POS, and AI-assisted review workflows) and maintain <strong>30+ public repositories</strong> spanning autonomous agents, predictive ML, and full-stack platforms.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="glass-card h-100 p-4 p-md-5 d-flex flex-column justify-content-center" style="border: 1px solid rgba(0, 240, 255, 0.15);">
+                            <h3 class="h5 text-white fw-bold font-monospace mb-4">Quick Profile</h3>
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-3 font-monospace small">
+                                <li class="text-light"><i class="fas fa-map-marker-alt text-danger me-3" aria-hidden="true"></i>Gampaha / Colombo, Sri Lanka</li>
+                                <li class="text-light"><i class="fas fa-briefcase text-info me-3" aria-hidden="true"></i>Intern @ EDL &middot; Tech Lead @ Repo-Rangers</li>
+                                <li class="text-light"><i class="fas fa-code-branch text-warning me-3" aria-hidden="true"></i>30+ Public GitHub Repositories</li>
+                                <li class="text-light"><i class="fas fa-envelope text-success me-3" aria-hidden="true"></i><a href="mailto:charuka03bc@gmail.com" class="text-light text-decoration-none">charuka03bc@gmail.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Section (Above Projects) -->
+        <section id="experience" class="py-5 position-relative mt-5 reveal">
+            <div class="position-absolute fw-bolder text-uppercase w-100 text-end pe-4" style="font-size: 15vw; color: rgba(255,255,255,0.02); top: -40px; right: 0; z-index: 0; user-select: none; pointer-events: none; overflow: hidden; white-space: nowrap;" aria-hidden="true">EXPERIENCE</div>
+            <div class="container position-relative z-1">
+                <div class="row g-5">
+                    <div class="col-lg-7">
+                        <div class="d-flex align-items-center mb-4">
+                            <h2 class="m-0 gradient-text d-inline-block display-6 fw-bold font-monospace">&lt;Experience /&gt;</h2>
+                        </div>
+                        <div class="timeline-container ps-4 mt-4">
+                            <div class="timeline-node mb-4">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                        <h3 class="h5 mb-0 text-white fw-bold">Intern — Enterprise IT &amp; Software Engineering</h3>
+                                        <span class="badge rounded-pill bg-dark border font-monospace text-light px-3 py-2" style="border-color: var(--accent-primary) !important;">Jul 2026 – Present</span>
+                                    </div>
+                                    <h4 class="h6 text-info mb-2"><i class="fas fa-building me-2" aria-hidden="true"></i>Electricity Distribution Lanka (Pvt) Ltd (EDL)</h4>
+                                    <p class="mb-0 small text-secondary" style="line-height: 1.75;">
+                                        Developing enterprise IT service-desk workflows and internal tooling with FastAPI, React, React Native/Expo, and PostgreSQL aligned with ISO/IEC 20000-1 &amp; 27001 standards; architected <strong>DocuAgent AI</strong> to automate technical documentation from live browser sessions.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-node mb-4">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                        <h3 class="h5 mb-0 text-white fw-bold">Tech Lead &amp; AI/System Architect</h3>
+                                        <span class="badge rounded-pill bg-dark border font-monospace text-light px-3 py-2" style="border-color: var(--accent-primary) !important;">2025 – Present</span>
+                                    </div>
+                                    <h4 class="h6 text-info mb-2"><i class="fas fa-users-cog me-2" aria-hidden="true"></i>Repo-Rangers</h4>
+                                    <p class="mb-0 small text-secondary" style="line-height: 1.75;">
+                                        Leading a 5-person engineering crew across commercial SaaS and AI products—owning system architecture, PR gatekeeping, database schema design, and AI-assisted project management &amp; code review workflows.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-node mb-0">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                        <h3 class="h5 mb-0 text-white fw-bold">Founder &amp; Lead Developer</h3>
+                                        <span class="badge rounded-pill bg-dark border font-monospace text-light px-3 py-2" style="border-color: var(--accent-primary) !important;">2022 – Present</span>
+                                    </div>
+                                    <h4 class="h6 text-info mb-2"><i class="fas fa-laptop-code me-2" aria-hidden="true"></i>ArtXpert-Code &amp; ArtXpert</h4>
+                                    <p class="mb-0 small text-secondary" style="line-height: 1.75;">
+                                        Building open-source AI/ML &amp; full-stack tools under ArtXpert-Code (2024–Present), alongside client branding and UI/visual design under ArtXpert (2022–Present, Adobe Illustrator, Photoshop, Affinity).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <h2 class="m-0 gradient-text d-inline-block display-6 fw-bold font-monospace">&lt;Education /&gt;</h2>
+                        </div>
+                        <div class="timeline-container ps-4 mt-4" style="border-left-color: rgba(185, 0, 255, 0.3);">
+                            <div class="timeline-node edu-node mb-4">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                        <h3 class="h5 mb-0 text-white fw-bold">BSc (Hons) Information Technology</h3>
+                                        <span class="badge rounded-pill bg-dark border font-monospace text-light px-3 py-2" style="border-color: var(--accent-secondary) !important;">2023 – 2027</span>
+                                    </div>
+                                    <h4 class="h6 text-secondary mb-0"><i class="fas fa-university me-2" style="color: var(--accent-secondary);" aria-hidden="true"></i>Horizon Campus</h4>
+                                </div>
+                            </div>
+
+                            <div class="timeline-node edu-node mb-0">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+                                        <h3 class="h5 mb-0 text-white fw-bold">G.C.E. Advanced Level — Biology</h3>
+                                        <span class="badge rounded-pill bg-dark border font-monospace text-light px-3 py-2" style="border-color: var(--accent-secondary) !important;">2020</span>
+                                    </div>
+                                    <h4 class="h6 text-secondary mb-0"><i class="fas fa-school me-2" style="color: var(--accent-secondary);" aria-hidden="true"></i>Bandaranayake College</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="py-5 position-relative mt-5 reveal">
+            <div class="position-absolute fw-bolder text-uppercase w-100" style="font-size: 16vw; color: rgba(255,255,255,0.02); top: -60px; left: -20px; z-index: 0; user-select: none; pointer-events: none; overflow: hidden; white-space: nowrap;" aria-hidden="true">PROJECTS</div>
+            <div class="container position-relative z-1">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="flex-grow-1 me-4 rounded-pill" style="height: 3px; background: linear-gradient(90deg, transparent, var(--accent-secondary)); opacity: 0.5;"></div>
+                    <h2 class="m-0 gradient-text d-inline-block display-5 fw-bold font-monospace">&lt;Flagship_Projects /&gt;</h2>
+                    <div class="flex-grow-1 ms-4 rounded-pill" style="height: 3px; background: linear-gradient(270deg, transparent, var(--accent-primary)); opacity: 0.5;"></div>
+                </div>
+
+                <div id="project-filters" class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-2 font-monospace project-filter-btn btn-info text-dark fw-bold" data-filter="all" role="tab" aria-selected="true">All (8)</button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-2 font-monospace project-filter-btn btn-outline-secondary text-light" data-filter="ai" role="tab" aria-selected="false">AI &amp; Agents</button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-2 font-monospace project-filter-btn btn-outline-secondary text-light" data-filter="ml" role="tab" aria-selected="false">ML &amp; Data Science</button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-2 font-monospace project-filter-btn btn-outline-secondary text-light" data-filter="web" role="tab" aria-selected="false">Full-Stack &amp; SaaS</button>
+                </div>
+
+                <div class="row g-4" id="projects-grid">
+                    <!-- 1. PetVet Ecosystem -->
+                    <article class="col-lg-6 project-item" data-category="web">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
+                                <span class="badge rounded-pill bg-warning text-dark font-monospace px-3 py-2">Private Commercial Case Study</span>
+                                <span class="text-secondary small font-monospace">Repo-Rangers</span>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">PetVet Ecosystem</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">Next.js</span>
+                                <span class="project-tech-pill font-monospace">React Native (Expo)</span>
+                                <span class="project-tech-pill font-monospace">TypeScript</span>
+                                <span class="project-tech-pill font-monospace">Turborepo</span>
+                                <span class="project-tech-pill font-monospace">Supabase RLS</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Multi-tenant veterinary clinic ERP and companion mobile platform architected as a Turborepo monorepo with strict tenant data isolation and integer-cent financial accounting.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>Row-Level Security tenant isolation + <code>BIGINT *_cents</code> ledger precision across web &amp; mobile.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Cloud POS Platform -->
+                    <article class="col-lg-6 project-item" data-category="web">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap">
+                                <span class="badge rounded-pill bg-warning text-dark font-monospace px-3 py-2">Private Commercial Case Study</span>
+                                <span class="text-secondary small font-monospace">Repo-Rangers</span>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">Cloud POS Platform</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">Next.js 16</span>
+                                <span class="project-tech-pill font-monospace">React 19</span>
+                                <span class="project-tech-pill font-monospace">Prisma 6</span>
+                                <span class="project-tech-pill font-monospace">PostgreSQL 16</span>
+                                <span class="project-tech-pill font-monospace">IndexedDB</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Offline-capable cloud point-of-sale and inventory system tailored for Sri Lankan retail—built to keep billing uninterrupted during connectivity drops while staying compliant with local tax and privacy rules.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>Offline IndexedDB sync queue, LankaQR payment flow, and VAT/SSCL &amp; PDPA compliance.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. DocuAgent AI v2 -->
+                    <article class="col-lg-6 project-item" data-category="ai">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-info text-dark font-monospace px-3 py-2">Public AI / Agents</span>
+                                <a href="https://github.com/SLxnoat/DocuAgent_v2" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="View DocuAgent AI v2 on GitHub">
+                                    <i class="fab fa-github fs-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">DocuAgent AI v2</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">Python</span>
+                                <span class="project-tech-pill font-monospace">LangGraph</span>
+                                <span class="project-tech-pill font-monospace">Playwright CDP</span>
+                                <span class="project-tech-pill font-monospace">React</span>
+                                <span class="project-tech-pill font-monospace">Ollama</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Autonomous documentation engine eliminating manual technical writing and screenshot drafting via a live browser recording workspace and human-in-the-loop chat refinement.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>Multi-agent LangGraph pipeline + Playwright CDP stream + live Markdown &amp; one-click PDF export.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. J.A.R.V.I.S. Mark LVII -->
+                    <article class="col-lg-6 project-item" data-category="ai">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-info text-dark font-monospace px-3 py-2">Public Open-Source Extension</span>
+                                <a href="https://github.com/SLxnoat/JARVIS-Mark-LVII" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="View J.A.R.V.I.S. Mark LVII on GitHub">
+                                    <i class="fab fa-github fs-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">J.A.R.V.I.S. Mark LVII</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">Python</span>
+                                <span class="project-tech-pill font-monospace">PyQt6 HUD</span>
+                                <span class="project-tech-pill font-monospace">Gemini Live API</span>
+                                <span class="project-tech-pill font-monospace">ChromaDB</span>
+                                <span class="project-tech-pill font-monospace">Playwright</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Cross-platform personal AI workstation extended from open-source foundations with a PyQt6 holographic HUD, bidirectional voice streaming, local vector memory, and OS-level orchestration.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>110+ commits, 69 autonomous plugins, 23 OS modules, and 51+ automated tests.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. NXT Camp -->
+                    <article class="col-lg-6 project-item" data-category="web">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-secondary text-light font-monospace px-3 py-2">Public Full-Stack</span>
+                                <a href="https://github.com/SLxnoat/NXT-Camp" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="View NXT Camp on GitHub">
+                                    <i class="fab fa-github fs-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">NXT Camp — Esports Platform</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">React 19</span>
+                                <span class="project-tech-pill font-monospace">TypeScript</span>
+                                <span class="project-tech-pill font-monospace">Express</span>
+                                <span class="project-tech-pill font-monospace">WebSockets</span>
+                                <span class="project-tech-pill font-monospace">Prisma</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Full-stack esports tournament platform featuring competitive ladders, live WebSocket brackets, team management, match check-in, Season Pass XP progression, and PWA offline support.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>Real-time WebSocket brackets &amp; chat, Zod validation, HMAC-SHA256 HttpOnly auth &amp; installable PWA.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. EduMart -->
+                    <article class="col-lg-6 project-item" data-category="web">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-secondary text-light font-monospace px-3 py-2">Public Full-Stack</span>
+                                <a href="https://github.com/SLxnoat/EduMart" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="View EduMart on GitHub">
+                                    <i class="fab fa-github fs-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">EduMart — Learning Marketplace</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">React 18</span>
+                                <span class="project-tech-pill font-monospace">Node.js</span>
+                                <span class="project-tech-pill font-monospace">Express</span>
+                                <span class="project-tech-pill font-monospace">MySQL 8</span>
+                                <span class="project-tech-pill font-monospace">Docker</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Containerized e-commerce marketplace connecting students, tutors, and institutes for buying and selling past papers, e-books, model papers, revision notes, and lecture packs.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>30 passing automated tests, multi-role RBAC with JWT session revocation &amp; Docker Compose stack.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 7. Lanka Microfinance AI -->
+                    <article class="col-lg-6 project-item" data-category="ml">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-success text-white font-monospace px-3 py-2">Public FinTech / ML</span>
+                                <a href="https://github.com/SLxnoat/Lanka-Microfinance-AI" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="View Lanka Microfinance AI on GitHub">
+                                    <i class="fab fa-github fs-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">Lanka Microfinance AI</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">Python</span>
+                                <span class="project-tech-pill font-monospace">XGBoost</span>
+                                <span class="project-tech-pill font-monospace">Scikit-Learn</span>
+                                <span class="project-tech-pill font-monospace">Streamlit</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Alternative credit scoring system for Sri Lankan micro-entrepreneurs using utility bill payment consistency and mobile reload behavior instead of traditional CRIB records.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>96% V1 prototype accuracy; 87% on realistic noisy V2 dataset using cost-sensitive XGBoost &amp; fairness analysis.</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 8. Lanka Auto Advisor -->
+                    <article class="col-lg-6 project-item" data-category="ml">
+                        <div class="glass-card project-card h-100 d-flex flex-column p-4 p-xl-5 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge rounded-pill bg-success text-white font-monospace px-3 py-2">Public ML / Macro</span>
+                                <a href="https://github.com/SLxnoat/Lanka-Auto-Advisor" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="View Lanka Auto Advisor on GitHub">
+                                    <i class="fab fa-github fs-4" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <h3 class="h4 mb-3 text-white fw-bold">Lanka Auto Advisor</h3>
+                            <div class="mb-3">
+                                <span class="project-tech-pill font-monospace">Python</span>
+                                <span class="project-tech-pill font-monospace">XGBoost</span>
+                                <span class="project-tech-pill font-monospace">Scikit-Learn</span>
+                                <span class="project-tech-pill font-monospace">Streamlit</span>
+                            </div>
+                            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.7;">
+                                Vehicle price prediction engine for the Sri Lankan used-car market incorporating macroeconomic context features (USD/LKR exchange rates &amp; inflation regimes) alongside vehicle specs.
+                            </p>
+                            <div class="p-3 rounded" style="background: rgba(0, 240, 255, 0.04); border-left: 2px solid var(--accent-primary);">
+                                <small class="text-light"><i class="fas fa-chart-line me-2" style="color: var(--accent-primary);" aria-hidden="true"></i>0.9422 R&sup2; score and Rs. 349,447 MAE trained on ~4,000 records across 2019–2026 economic cycles.</small>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="https://github.com/SLxnoat?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline-info rounded-pill px-4 py-2 font-monospace">
+                        <i class="fab fa-github me-2" aria-hidden="true"></i>More on GitHub (30+ public repos)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section (4 Focused Groups) -->
+        <section id="skills" class="py-5 position-relative mt-5 reveal">
+            <div class="position-absolute fw-bolder text-uppercase w-100 text-end pe-4" style="font-size: 16vw; color: rgba(255,255,255,0.02); top: -60px; right: 0; z-index: 0; user-select: none; pointer-events: none; overflow: hidden; white-space: nowrap;" aria-hidden="true">SKILLS</div>
+            <div class="container position-relative z-1">
+                <div class="text-center mb-5">
+                    <h2 class="gradient-text d-inline-block display-5 fw-bold font-monospace mb-3">&lt;Technical_Arsenal /&gt;</h2>
+                    <p class="text-secondary lead max-w-lg mx-auto">Core technologies I use to architect and ship AI systems and full-stack products.</p>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="glass-card skill-card h-100 text-center p-4" style="border-top: 4px solid rgba(0, 240, 255, 0.35);">
+                            <div class="icon-wrapper mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; background: rgba(0, 240, 255, 0.06); border-radius: 50%; border: 1px solid rgba(0,240,255,0.2);">
+                                <i class="fas fa-robot fa-lg" style="color: var(--accent-primary);" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 mb-3 text-white fw-bold text-uppercase">AI, LLMs &amp; Agents</h3>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <span class="skill-pill">LangGraph</span>
+                                <span class="skill-pill">LangChain</span>
+                                <span class="skill-pill">ChromaDB</span>
+                                <span class="skill-pill">Gemini Live API</span>
+                                <span class="skill-pill">Ollama</span>
+                                <span class="skill-pill">RAG</span>
+                                <span class="skill-pill">Playwright CDP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="glass-card skill-card h-100 text-center p-4" style="border-top: 4px solid rgba(0, 240, 255, 0.35);">
+                            <div class="icon-wrapper mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; background: rgba(0, 240, 255, 0.06); border-radius: 50%; border: 1px solid rgba(0,240,255,0.2);">
+                                <i class="fas fa-brain fa-lg" style="color: var(--accent-primary);" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 mb-3 text-white fw-bold text-uppercase">ML &amp; Data Science</h3>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <span class="skill-pill">PyTorch</span>
+                                <span class="skill-pill">TensorFlow</span>
+                                <span class="skill-pill">Scikit-learn</span>
+                                <span class="skill-pill">XGBoost</span>
+                                <span class="skill-pill">Pandas</span>
+                                <span class="skill-pill">NumPy</span>
+                                <span class="skill-pill">NLP / BERT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="glass-card skill-card h-100 text-center p-4" style="border-top: 4px solid rgba(185, 0, 255, 0.35);">
+                            <div class="icon-wrapper mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; background: rgba(185, 0, 255, 0.06); border-radius: 50%; border: 1px solid rgba(185,0,255,0.2);">
+                                <i class="fas fa-layer-group fa-lg" style="color: var(--accent-secondary);" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 mb-3 text-white fw-bold text-uppercase">Backend &amp; Full-Stack</h3>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <span class="skill-pill">FastAPI</span>
+                                <span class="skill-pill">Python</span>
+                                <span class="skill-pill">TypeScript</span>
+                                <span class="skill-pill">React</span>
+                                <span class="skill-pill">Next.js</span>
+                                <span class="skill-pill">React Native (Expo)</span>
+                                <span class="skill-pill">Node.js</span>
+                                <span class="skill-pill">PostgreSQL</span>
+                                <span class="skill-pill">Prisma</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="glass-card skill-card h-100 text-center p-4" style="border-top: 4px solid rgba(185, 0, 255, 0.35);">
+                            <div class="icon-wrapper mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; background: rgba(185, 0, 255, 0.06); border-radius: 50%; border: 1px solid rgba(185,0,255,0.2);">
+                                <i class="fas fa-server fa-lg" style="color: var(--accent-secondary);" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 mb-3 text-white fw-bold text-uppercase">MLOps &amp; Engineering</h3>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <span class="skill-pill">Docker</span>
+                                <span class="skill-pill">Git &amp; GitHub</span>
+                                <span class="skill-pill">Linux / Bash</span>
+                                <span class="skill-pill">REST APIs</span>
+                                <span class="skill-pill">WebSockets</span>
+                                <span class="skill-pill">CI/CD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-5 position-relative mt-5 reveal">
+            <div class="position-absolute fw-bolder text-uppercase" style="font-size: 16vw; color: rgba(255,255,255,0.02); top: -40px; left: -20px; z-index: 0; user-select: none; pointer-events: none; overflow: hidden; white-space: nowrap;" aria-hidden="true">CONTACT</div>
+            <div class="container position-relative z-1">
+                <div class="row justify-content-center mb-5 text-center">
+                    <div class="col-lg-8">
+                        <h2 class="mb-3 gradient-text display-5 fw-bold font-monospace">&lt;Get_In_Touch /&gt;</h2>
+                        <p class="text-secondary lead">Open to Associate, Junior, and Intern roles in AI/ML &amp; Full-Stack Engineering.</p>
+                    </div>
+                </div>
+                <div class="row justify-content-center g-4 mb-5">
+                    <div class="col-md-5">
+                        <div class="glass-card h-100 text-center d-flex flex-column justify-content-center p-4" style="border-top: 3px solid var(--accent-primary);">
+                            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center shadow-lg" style="width: 64px; height: 64px; background: rgba(0, 240, 255, 0.1);">
+                                <i class="fas fa-envelope fa-xl" style="color: var(--accent-primary);" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 text-white mb-2 fw-bold">Email</h3>
+                            <p class="text-secondary mb-0"><a href="mailto:charuka03bc@gmail.com" class="text-decoration-none text-secondary hover-white">charuka03bc@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="glass-card h-100 text-center d-flex flex-column justify-content-center p-4" style="border-top: 3px solid var(--accent-secondary);">
+                            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center shadow-lg" style="width: 64px; height: 64px; background: rgba(185, 0, 255, 0.1);">
+                                <i class="fas fa-phone-alt fa-xl" style="color: var(--accent-secondary);" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 text-white mb-2 fw-bold">Phone</h3>
+                            <p class="text-secondary mb-0"><a href="tel:+94767836944" class="text-decoration-none text-secondary hover-white">+94 767 836 944</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4 p-md-5">
+                            <form id="contactForm" action="https://formsubmit.co/charuka03bc@gmail.com" method="post">
+                                <input type="hidden" name="_subject" value="Portfolio Inquiry">
+                                <input type="hidden" name="_captcha" value="false">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="contact-name" class="form-label text-secondary small text-uppercase font-monospace">Name</label>
+                                        <input id="contact-name" type="text" name="name" class="form-control bg-dark text-white border-secondary" required autocomplete="name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contact-email" class="form-label text-secondary small text-uppercase font-monospace">Email</label>
+                                        <input id="contact-email" type="email" name="email" class="form-control bg-dark text-white border-secondary" required autocomplete="email">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="contact-subject" class="form-label text-secondary small text-uppercase font-monospace">Subject</label>
+                                        <input id="contact-subject" type="text" name="subject" class="form-control bg-dark text-white border-secondary" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="contact-message" class="form-label text-secondary small text-uppercase font-monospace">Message</label>
+                                        <textarea id="contact-message" name="message" rows="4" class="form-control bg-dark text-white border-secondary" required></textarea>
+                                    </div>
+                                    <div class="col-12 text-end mt-4">
+                                        <button type="submit" class="btn btn-lg rounded-pill px-5 py-2 fw-bold" style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); color: #000; border: none;">
+                                            Send Message <i class="fas fa-paper-plane ms-2" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div id="contact-status" class="mt-3 small font-monospace text-info d-none" role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 border-top mt-5" style="border-color: rgba(255,255,255,0.06) !important;">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <p class="text-secondary small mb-0">&copy; 2026 Charuka Mayura Bandara. Built as static HTML/CSS/JS.</p>
+            <div class="d-flex gap-3">
+                <a href="https://github.com/SLxnoat" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/charuka-mayura" target="_blank" rel="noopener noreferrer" class="text-secondary hover-white" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:charuka03bc@gmail.com" class="text-secondary hover-white" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Application Scripts (MVP loaded as modules) -->
     <script type="module" src="js/app.js"></script>
 </body>
 </html>
